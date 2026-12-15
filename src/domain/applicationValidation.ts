@@ -90,8 +90,10 @@ export function validateApplication(
 
   const duplicate = existing.find((item) => {
     if (item.id === editingId || isTerminalStatus(item.status)) return false;
-    return normalized(item.company) === normalized(company)
-      && normalized(item.position) === normalized(position);
+    return (
+      normalized(item.company) === normalized(company) &&
+      normalized(item.position) === normalized(position)
+    );
   });
   if (duplicate) {
     errors.company = issue('已有相同公司和岗位的进行中记录，请查看或编辑原记录', 'DUPLICATE');
@@ -113,9 +115,6 @@ export function getTransitionError(
   return undefined;
 }
 
-export function coerceTerminalActionDate(
-  status: ApplicationStatus,
-  nextActionAt: string,
-): string {
+export function coerceTerminalActionDate(status: ApplicationStatus, nextActionAt: string): string {
   return isTerminalStatus(status) ? '' : nextActionAt;
 }

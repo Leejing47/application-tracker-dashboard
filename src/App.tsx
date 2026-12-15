@@ -90,7 +90,8 @@ function App() {
     }
   };
 
-  const statusCount = (status: ApplicationStatus) => applications.filter((item) => item.status === status).length;
+  const statusCount = (status: ApplicationStatus) =>
+    applications.filter((item) => item.status === status).length;
 
   return (
     <main className="page-shell">
@@ -101,12 +102,24 @@ function App() {
       </header>
 
       <nav aria-label="主导航" className="app-nav">
-        <a href="#/board" aria-current={page === 'board' ? 'page' : undefined}>投递看板</a>
-        <a href="#/settings" aria-current={page === 'settings' ? 'page' : undefined}>偏好与数据</a>
+        <a href="#/board" aria-current={page === 'board' ? 'page' : undefined}>
+          投递看板
+        </a>
+        <a href="#/settings" aria-current={page === 'settings' ? 'page' : undefined}>
+          偏好与数据
+        </a>
       </nav>
 
       {notice && <p role="status">{notice}</p>}
-      {error && <section role="alert" className="setup-card"><div><h2>暂时无法完成操作</h2><p>{error}</p><button onClick={() => void refresh()}>重试读取</button></div></section>}
+      {error && (
+        <section role="alert" className="setup-card">
+          <div>
+            <h2>暂时无法完成操作</h2>
+            <p>{error}</p>
+            <button onClick={() => void refresh()}>重试读取</button>
+          </div>
+        </section>
+      )}
       {loading && <p role="status">正在读取投递数据…</p>}
 
       {!loading && page === 'board' && !error && (
@@ -114,16 +127,27 @@ function App() {
           <section aria-label="投递状态统计" className="status-summary">
             {APPLICATION_STATUSES.map((status) => (
               <article key={status} className="setup-card">
-                <div><p>{status}</p><strong>{statusCount(status)}</strong></div>
+                <div>
+                  <p>{status}</p>
+                  <strong>{statusCount(status)}</strong>
+                </div>
               </article>
             ))}
           </section>
           <section className="setup-card" aria-labelledby="board-title">
             <div>
               <h2 id="board-title">我的投递</h2>
-              {applications.length === 0
-                ? <p>还没有投递记录。空列表已保存，刷新页面也不会自动重新填入演示数据。</p>
-                : <ul>{applications.map((item) => <li key={item.id}>{item.company} · {item.position} · {item.status}</li>)}</ul>}
+              {applications.length === 0 ? (
+                <p>还没有投递记录。空列表已保存，刷新页面也不会自动重新填入演示数据。</p>
+              ) : (
+                <ul>
+                  {applications.map((item) => (
+                    <li key={item.id}>
+                      {item.company} · {item.position} · {item.status}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
         </>
@@ -135,25 +159,41 @@ function App() {
             <h2 id="settings-title">偏好与演示数据</h2>
             <label>
               默认排序{' '}
-              <select value={preferences.sortBy} onChange={(event) => void updateSort(event.target.value as Preferences['sortBy'])}>
+              <select
+                value={preferences.sortBy}
+                onChange={(event) => void updateSort(event.target.value as Preferences['sortBy'])}
+              >
                 <option value="nextActionAt">按下一步日期</option>
                 <option value="updatedAt">按最近更新</option>
               </select>
             </label>
             <p>
               <label>
-                <input type="checkbox" checked={mockFailures} onChange={(event) => updateFailureSwitch(event.target.checked)} />
+                <input
+                  type="checkbox"
+                  checked={mockFailures}
+                  onChange={(event) => updateFailureSwitch(event.target.checked)}
+                />
                 模拟接口失败（用于演示错误反馈与恢复）
               </label>
             </p>
-            <p><button onClick={() => void restoreData()}>恢复演示数据</button>{' '}<button onClick={() => void clearData()}>清空全部数据</button></p>
+            <p>
+              <button onClick={() => void restoreData()}>恢复演示数据</button>{' '}
+              <button onClick={() => void clearData()}>清空全部数据</button>
+            </p>
             <p>列表密度和待办高亮阈值将由交互模块继续接入。</p>
           </div>
         </section>
       )}
 
       {!loading && page === 'detail' && (
-        <section className="setup-card"><div><h2>岗位详情</h2><p>详情与表单由成员 B 按冻结的 API 契约实现。</p><a href="#/board">返回看板</a></div></section>
+        <section className="setup-card">
+          <div>
+            <h2>岗位详情</h2>
+            <p>详情与表单由成员 B 按冻结的 API 契约实现。</p>
+            <a href="#/board">返回看板</a>
+          </div>
+        </section>
       )}
     </main>
   );

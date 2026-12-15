@@ -44,11 +44,7 @@ export interface ApplicationFilter {
   status?: ApplicationStatus | '全部';
 }
 
-export const TERMINAL_STATUSES: ApplicationStatus[] = [
-  'Offer',
-  '已拒绝',
-  '已撤回',
-];
+export const TERMINAL_STATUSES: ApplicationStatus[] = ['Offer', '已拒绝', '已撤回'];
 
 export const ALLOWED_NEXT_STATUSES: Record<ApplicationStatus, ApplicationStatus[]> = {
   待投递: ['已投递', '已撤回'],
