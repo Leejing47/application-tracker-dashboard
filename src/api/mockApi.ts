@@ -118,9 +118,9 @@ async function request<T>(operation: () => T): Promise<T> {
 
 function validationError(input: ApplicationInput, existing: Application[], editingId?: string): void {
   const errors = validateApplication(input, existing, editingId);
-  const message = Object.values(errors)[0];
-  if (!message) return;
-  throw new MockApiError(message.includes('相同公司') ? 'DUPLICATE' : 'VALIDATION', message);
+  const firstIssue = Object.values(errors)[0];
+  if (!firstIssue) return;
+  throw new MockApiError(firstIssue.code, firstIssue.message);
 }
 
 function normalizeInput(input: ApplicationInput): ApplicationInput {
@@ -131,6 +131,7 @@ function normalizeInput(input: ApplicationInput): ApplicationInput {
     city: input.city.trim(),
     source: input.source.trim(),
     jobUrl: input.jobUrl.trim(),
+      appliedAt: input.status === '待投递' ? '' : input.appliedAt,
     notes: input.notes.trim(),
     nextActionAt: coerceTerminalActionDate(input.status, input.nextActionAt),
   };

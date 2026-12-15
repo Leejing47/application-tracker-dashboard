@@ -36,6 +36,7 @@ interface Preferences {
 ## 校验与业务规则
 
 - `company`、`position` 去首尾空格后必填，各 1–50 字。
+- `待投递` 记录的 `appliedAt` 在写入前统一清空；进入其他状态时由状态流转逻辑补充日期或经校验后保存。
 - 状态默认“待投递”。状态不是“待投递”时 `appliedAt` 必填且不得晚于浏览器本地今天。
 - `city` ≤30 字，`source` ≤20 字，`notes` ≤500 字；`jobUrl` 为空或合法 `http:`/`https:` URL。
 - `nextActionAt` 可空；填写时不得早于 `appliedAt`。非终态才允许设置；终态强制清空。
@@ -60,7 +61,7 @@ interface Preferences {
 | `restoreDemoData()` | 无 | `Application[]` | 恢复 7 条样例并重置默认偏好 |
 | `setMockFailures(enabled)` | boolean | `{ enabled }` | 本地即时设置，不经过受故障开关影响的请求链 |
 
-错误统一为 `MockApiError`，含 `code` 和面向用户的中文 `message`。预期代码：`VALIDATION`、`DUPLICATE`、`NOT_FOUND`、`INVALID_TRANSITION`、`MOCK_FAILURE`、`STORAGE`。
+错误统一为 `MockApiError`，含稳定的 `code` 和面向用户的中文 `message`。字段校验返回结构化 `{ code, message }`，重复校验使用 `DUPLICATE`，不依赖提示文案判断。预期代码：`VALIDATION`、`DUPLICATE`、`NOT_FOUND`、`INVALID_TRANSITION`、`MOCK_FAILURE`、`STORAGE`。
 
 ## 初始化、延迟与故障注入
 

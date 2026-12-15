@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { mockApi, MockApiError } from './api/mockApi';
-import { Application, ApplicationStatus, APPLICATION_STATUSES, Preferences } from './domain/application';
+import {
+  Application,
+  ApplicationStatus,
+  APPLICATION_STATUSES,
+  DEFAULT_PREFERENCES,
+  Preferences,
+} from './domain/application';
 
 type Page = 'board' | 'settings' | 'detail';
 
@@ -14,7 +20,7 @@ function currentPage(): Page {
 function App() {
   const [page, setPage] = useState<Page>(currentPage);
   const [applications, setApplications] = useState<Application[]>([]);
-  const [preferences, setPreferences] = useState<Preferences | null>(null);
+  const [preferences, setPreferences] = useState<Preferences>(DEFAULT_PREFERENCES);
   const [mockFailures, setMockFailures] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -48,7 +54,7 @@ function App() {
   const updateFailureSwitch = (enabled: boolean) => {
     mockApi.setMockFailures(enabled);
     setMockFailures(enabled);
-    setNotice(enabled ? '模拟接口失败已开启，业务请求将显示错误' : '模拟接口失败已关闭');
+    setNotice(enabled ? '模拟接口失败已开启' : '模拟接口失败已关闭');
   };
 
   const clearData = async () => {
@@ -123,15 +129,17 @@ function App() {
         </>
       )}
 
-      {!loading && page === 'settings' && !error && preferences && (
+      {!loading && page === 'settings' && (
         <section className="setup-card" aria-labelledby="settings-title">
           <div>
             <h2 id="settings-title">偏好与演示数据</h2>
-            <p>默认排序</p>
-            <select value={preferences.sortBy} onChange={(event) => void updateSort(event.target.value as Preferences['sortBy'])}>
-              <option value="nextActionAt">按下一步日期</option>
-              <option value="updatedAt">按最近更新</option>
-            </select>
+            <label>
+              默认排序{' '}
+              <select value={preferences.sortBy} onChange={(event) => void updateSort(event.target.value as Preferences['sortBy'])}>
+                <option value="nextActionAt">按下一步日期</option>
+                <option value="updatedAt">按最近更新</option>
+              </select>
+            </label>
             <p>
               <label>
                 <input type="checkbox" checked={mockFailures} onChange={(event) => updateFailureSwitch(event.target.checked)} />
