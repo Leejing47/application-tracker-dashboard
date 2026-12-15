@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { mockApi, MockApiError } from './api/mockApi';
-import { Button } from './components/ui';
+import { Button, EmptyState, SelectField, StatusBadge, TextField } from './components/ui';
 import {
   Application,
   ApplicationStatus,
@@ -11,6 +11,7 @@ import {
 import { ApplicationDetail } from './features/applications/ApplicationDetail';
 import { CreateApplicationPage } from './features/applications/CreateApplicationPage';
 import './features/applications/applications.css';
+import './features/board/board.css';
 
 type Page = 'board' | 'settings' | 'detail' | 'create';
 
@@ -37,8 +38,15 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<ApplicationStatus | '全部'>('全部');
+  const [highlightDraft, setHighlightDraft] = useState(
+    String(DEFAULT_PREFERENCES.highlightWithinDays),
+  );
+  const refreshSequence = useRef(0);
 
   const refresh = useCallback(async (silent = false) => {
+    const sequence = ++refreshSequence.current;
     if (!silent) setLoading(true);
     setError('');
     try {
@@ -46,12 +54,16 @@ function App() {
         mockApi.listApplications(),
         mockApi.getPreferences(),
       ]);
+      if (sequence !== refreshSequence.current) return;
       setApplications(rows);
       setPreferences(prefs);
+      setHighlightDraft(String(prefs.highlightWithinDays));
     } catch (cause) {
-      setError(cause instanceof MockApiError ? cause.message : '读取投递数据失败');
+      if (sequence === refreshSequence.current) {
+        setError(cause instanceof MockApiError ? cause.message : '读取投递数据失败');
+      }
     } finally {
-      if (!silent) setLoading(false);
+      if (sequence === refreshSequence.current && !silent) setLoading(false);
     }
   }, []);
 
@@ -95,12 +107,12 @@ function App() {
     }
   };
 
-  const updateSort = async (sortBy: Preferences['sortBy']) => {
+  const updatePreferences = async (patch: Partial<Preferences>) => {
     try {
-      const updated = await mockApi.updatePreferences({ sortBy });
+      const updated = await mockApi.updatePreferences(patch);
       setPreferences(updated);
-      setNotice('默认排序已保存');
-      await refresh();
+      setNotice('sortBy' in patch ? '默认排序已保存' : '偏好设置已保存');
+      await refresh(true);
     } catch (cause) {
       setError(cause instanceof MockApiError ? cause.message : '保存偏好失败');
     }
@@ -109,10 +121,29 @@ function App() {
   const statusCount = (status: ApplicationStatus) =>
     applications.filter((item) => item.status === status).length;
 
+  const visibleApplications = applications.filter((item) => {
+    const searchable =
+      `${item.company} ${item.position} ${item.city} ${item.source}`.toLocaleLowerCase();
+    const matchesQuery = !query.trim() || searchable.includes(query.trim().toLocaleLowerCase());
+    const matchesStatus = statusFilter === '全部' || item.status === statusFilter;
+    return matchesQuery && matchesStatus;
+  });
+
+  const actionDateState = (date: string): 'overdue' | 'upcoming' | undefined => {
+    if (!date) return undefined;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(`${date}T00:00:00`);
+    const daysAway = Math.round((due.getTime() - today.getTime()) / 86_400_000);
+    if (daysAway < 0) return 'overdue';
+    if (daysAway <= preferences.highlightWithinDays) return 'upcoming';
+    return undefined;
+  };
+
   return (
     <main className="page-shell">
       <header className="page-header">
-        <p className="eyebrow">APPLICATION TRACKER · 阶段二工程骨架</p>
+        <p className="eyebrow">APPLICATION TRACKER · 投递进度管理</p>
         <h1>求职 / 实习投递进度追踪看板</h1>
         <p className="intro">集中记录岗位、跟进投递进展，并安排下一步行动。</p>
       </header>
@@ -163,18 +194,45 @@ function App() {
                 <h2 id="board-title">我的投递</h2>
                 <Button onClick={() => navigate('#/applications/new')}>新增投递</Button>
               </div>
+              <div className="board-filters">
+                <TextField
+                  label="搜索投递"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="公司、岗位、城市或来源"
+                />
+                <SelectField
+                  label="筛选状态"
+                  value={statusFilter}
+                  onChange={(event) =>
+                    setStatusFilter(event.target.value as ApplicationStatus | '全部')
+                  }
+                  options={[
+                    { value: '全部', label: '全部状态' },
+                    ...APPLICATION_STATUSES.map((status) => ({ value: status, label: status })),
+                  ]}
+                />
+              </div>
               {applications.length === 0 ? (
-                <p>还没有投递记录。空列表已保存，刷新页面也不会自动重新填入演示数据。</p>
+                <EmptyState
+                  title="还没有投递记录"
+                  description="空列表已保存，刷新页面也不会自动重新填入演示数据。"
+                />
+              ) : visibleApplications.length === 0 ? (
+                <EmptyState title="没有匹配的投递记录" description="调整关键词或状态筛选后再试。" />
               ) : (
-                <ul className="board-list">
-                  {applications.map((item) => (
-                    <li key={item.id}>
+                <ul className={`board-list board-list--${preferences.density}`}>
+                  {visibleApplications.map((item) => (
+                    <li
+                      key={item.id}
+                      className={`board-list__item board-list__item--${actionDateState(item.nextActionAt) ?? 'normal'}`}
+                    >
                       <a className="board-list__link" href={`#/applications/${item.id}`}>
                         <span className="board-list__summary">
-                          {`${item.company} · ${item.position} · ${item.status}`}
+                          {item.company} · {item.position} · <StatusBadge status={item.status} />
                         </span>
                         <span className="board-list__meta">
-                          {`下一步：${item.nextActionAt || '未安排'}`}
+                          {`下一步：${item.nextActionAt || '未安排'}${actionDateState(item.nextActionAt) === 'overdue' ? '（已逾期）' : actionDateState(item.nextActionAt) === 'upcoming' ? '（近期）' : ''}`}
                         </span>
                       </a>
                     </li>
@@ -213,16 +271,47 @@ function App() {
         <section className="setup-card" aria-labelledby="settings-title">
           <div>
             <h2 id="settings-title">偏好与演示数据</h2>
-            <label>
-              默认排序{' '}
-              <select
-                value={preferences.sortBy}
-                onChange={(event) => void updateSort(event.target.value as Preferences['sortBy'])}
-              >
-                <option value="nextActionAt">按下一步日期</option>
-                <option value="updatedAt">按最近更新</option>
-              </select>
-            </label>
+            <SelectField
+              label="默认排序"
+              value={preferences.sortBy}
+              onChange={(event) =>
+                void updatePreferences({ sortBy: event.target.value as Preferences['sortBy'] })
+              }
+              options={[
+                { value: 'nextActionAt', label: '按下一步日期' },
+                { value: 'updatedAt', label: '按最近更新' },
+              ]}
+            />
+            <SelectField
+              label="列表密度"
+              value={preferences.density}
+              onChange={(event) =>
+                void updatePreferences({ density: event.target.value as Preferences['density'] })
+              }
+              options={[
+                { value: 'comfortable', label: '舒适' },
+                { value: 'compact', label: '紧凑' },
+              ]}
+            />
+            <TextField
+              label="待办高亮阈值（天）"
+              type="number"
+              min={0}
+              max={30}
+              value={highlightDraft}
+              onChange={(event) => {
+                setHighlightDraft(event.target.value);
+              }}
+              onBlur={() => {
+                const value = Number(highlightDraft);
+                if (Number.isInteger(value) && value >= 0 && value <= 30) {
+                  void updatePreferences({ highlightWithinDays: value });
+                } else {
+                  setHighlightDraft(String(preferences.highlightWithinDays));
+                }
+              }}
+              hint="下一步日期在此天数内时标为近期；过期项始终标记逾期。"
+            />
             <p>
               <label>
                 <input
@@ -237,7 +326,6 @@ function App() {
               <button onClick={() => void restoreData()}>恢复演示数据</button>{' '}
               <button onClick={() => void clearData()}>清空全部数据</button>
             </p>
-            <p>列表密度和待办高亮阈值将由交互模块继续接入。</p>
           </div>
         </section>
       )}

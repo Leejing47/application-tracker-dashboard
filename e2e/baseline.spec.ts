@@ -22,7 +22,7 @@ test.describe('阶段二基线：看板、偏好与数据管理', () => {
   test('修改默认排序后刷新页面仍保留偏好', async ({ page }) => {
     await page.goto('/#/settings');
 
-    const sortSelect = page.getByRole('combobox');
+    const sortSelect = page.getByLabel('默认排序');
     await expect(sortSelect).toHaveValue('nextActionAt');
 
     await sortSelect.selectOption('updatedAt');
@@ -30,7 +30,7 @@ test.describe('阶段二基线：看板、偏好与数据管理', () => {
     await expect(page.getByRole('heading', { name: '偏好与演示数据' })).toBeVisible();
 
     await page.reload();
-    await expect(page.getByRole('combobox')).toHaveValue('updatedAt');
+    await expect(page.getByLabel('默认排序')).toHaveValue('updatedAt');
 
     const storedSort = await page.evaluate(() => {
       const raw = window.localStorage.getItem('jobtrack.prefs.v1');
