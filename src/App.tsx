@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { mockApi, MockApiError } from './api/mockApi';
+import { Button } from './components/ui';
 import {
   Application,
   ApplicationStatus,
@@ -7,18 +8,29 @@ import {
   DEFAULT_PREFERENCES,
   Preferences,
 } from './domain/application';
+import { ApplicationDetail } from './features/applications/ApplicationDetail';
+import { CreateApplicationPage } from './features/applications/CreateApplicationPage';
+import './features/applications/applications.css';
 
-type Page = 'board' | 'settings' | 'detail';
+type Page = 'board' | 'settings' | 'detail' | 'create';
 
-function currentPage(): Page {
-  const route = window.location.hash.replace(/^#\/?/, '').split('/')[0];
-  if (route === 'settings') return 'settings';
-  if (route === 'applications') return 'detail';
-  return 'board';
+interface Route {
+  page: Page;
+  applicationId?: string;
+}
+
+function currentRoute(): Route {
+  const segments = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (segments[0] === 'settings') return { page: 'settings' };
+  if (segments[0] === 'applications') {
+    if (segments[1] === 'new') return { page: 'create' };
+    if (segments[1]) return { page: 'detail', applicationId: decodeURIComponent(segments[1]) };
+  }
+  return { page: 'board' };
 }
 
 function App() {
-  const [page, setPage] = useState<Page>(currentPage);
+  const [route, setRoute] = useState<Route>(currentRoute);
   const [applications, setApplications] = useState<Application[]>([]);
   const [preferences, setPreferences] = useState<Preferences>(DEFAULT_PREFERENCES);
   const [mockFailures, setMockFailures] = useState(false);
@@ -26,8 +38,8 @@ function App() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
+  const refresh = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError('');
     try {
       const [rows, prefs] = await Promise.all([
@@ -39,17 +51,21 @@ function App() {
     } catch (cause) {
       setError(cause instanceof MockApiError ? cause.message : '读取投递数据失败');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    const syncRoute = () => setPage(currentPage());
+    const syncRoute = () => setRoute(currentRoute());
     window.addEventListener('hashchange', syncRoute);
     setMockFailures(mockApi.getMockFailuresEnabled());
     void refresh();
     return () => window.removeEventListener('hashchange', syncRoute);
   }, [refresh]);
+
+  const navigate = useCallback((hash: string) => {
+    window.location.hash = hash.startsWith('#') ? hash : `#${hash}`;
+  }, []);
 
   const updateFailureSwitch = (enabled: boolean) => {
     mockApi.setMockFailures(enabled);
@@ -102,10 +118,17 @@ function App() {
       </header>
 
       <nav aria-label="主导航" className="app-nav">
-        <a href="#/board" aria-current={page === 'board' ? 'page' : undefined}>
+        <a
+          href="#/board"
+          aria-current={
+            route.page === 'board' || route.page === 'create' || route.page === 'detail'
+              ? 'page'
+              : undefined
+          }
+        >
           投递看板
         </a>
-        <a href="#/settings" aria-current={page === 'settings' ? 'page' : undefined}>
+        <a href="#/settings" aria-current={route.page === 'settings' ? 'page' : undefined}>
           偏好与数据
         </a>
       </nav>
@@ -122,7 +145,7 @@ function App() {
       )}
       {loading && <p role="status">正在读取投递数据…</p>}
 
-      {!loading && page === 'board' && !error && (
+      {!loading && route.page === 'board' && !error && (
         <>
           <section aria-label="投递状态统计" className="status-summary">
             {APPLICATION_STATUSES.map((status) => (
@@ -135,15 +158,25 @@ function App() {
             ))}
           </section>
           <section className="setup-card" aria-labelledby="board-title">
-            <div>
-              <h2 id="board-title">我的投递</h2>
+            <div className="application-panel">
+              <div className="board-toolbar">
+                <h2 id="board-title">我的投递</h2>
+                <Button onClick={() => navigate('#/applications/new')}>新增投递</Button>
+              </div>
               {applications.length === 0 ? (
                 <p>还没有投递记录。空列表已保存，刷新页面也不会自动重新填入演示数据。</p>
               ) : (
-                <ul>
+                <ul className="board-list">
                   {applications.map((item) => (
                     <li key={item.id}>
-                      {item.company} · {item.position} · {item.status}
+                      <a className="board-list__link" href={`#/applications/${item.id}`}>
+                        <span className="board-list__summary">
+                          {`${item.company} · ${item.position} · ${item.status}`}
+                        </span>
+                        <span className="board-list__meta">
+                          {`下一步：${item.nextActionAt || '未安排'}`}
+                        </span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -153,7 +186,30 @@ function App() {
         </>
       )}
 
-      {!loading && page === 'settings' && (
+      {!loading && !error && route.page === 'create' && (
+        <CreateApplicationPage
+          applications={applications}
+          onCancel={() => navigate('#/board')}
+          onCreated={async (created) => {
+            await refresh(true);
+            setNotice('投递记录已创建');
+            navigate(`#/applications/${created.id}`);
+          }}
+        />
+      )}
+
+      {!loading && !error && route.page === 'detail' && route.applicationId && (
+        <ApplicationDetail
+          key={route.applicationId}
+          applicationId={route.applicationId}
+          applications={applications}
+          onRefresh={() => refresh(true)}
+          onNotify={setNotice}
+          onNavigate={navigate}
+        />
+      )}
+
+      {!loading && route.page === 'settings' && (
         <section className="setup-card" aria-labelledby="settings-title">
           <div>
             <h2 id="settings-title">偏好与演示数据</h2>
@@ -182,16 +238,6 @@ function App() {
               <button onClick={() => void clearData()}>清空全部数据</button>
             </p>
             <p>列表密度和待办高亮阈值将由交互模块继续接入。</p>
-          </div>
-        </section>
-      )}
-
-      {!loading && page === 'detail' && (
-        <section className="setup-card">
-          <div>
-            <h2>岗位详情</h2>
-            <p>详情与表单由成员 B 按冻结的 API 契约实现。</p>
-            <a href="#/board">返回看板</a>
           </div>
         </section>
       )}
