@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+__pycache__/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+~$*
+Web编程期末大作业说明.pptx
+Web编程期末大作业_题目一两人小组分工与工作流程.docx
+成员*_*.docx
