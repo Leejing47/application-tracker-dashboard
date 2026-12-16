@@ -3,11 +3,12 @@
 - 课程：Web 编程期末大作业（题目一）
 - 小组成员：成员 A（Leejing47）、成员 B（cyk666666-source）
 - Git 仓库：https://github.com/Leejing47/application-tracker-dashboard
-- 线上地址：待部署后填入（成员 A 负责）
-- 文档状态：工作稿 v0.1（2026-12-15）
+- 线上地址：部署工作流已准备；待合并后启用 GitHub Pages 并完成线上验收
+- 文档状态：阶段四工作稿 v0.2（2026-12-16）
   - 本稿包含成员 B 主笔的第 1、4、5 章；
-  - 第 2、3、8 章由成员 A 提供素材后统合；
-  - 第 6、7 章待补；文中“待补/待合入”标记在最终提交前需清理。
+  - 第 2、3、8 章由成员 A 补充；
+  - 第 6、7 章含个人材料，须由 A、B 分别提供自己的 ACU、ADR 和反思，再由 B 统合；
+  - 线上地址、线上验收、最新测试数字及 AI 审查记录需依据实际执行结果更新，提交版前清理未完成标记。
 
 ## 第 1 章 项目概述与需求分析
 
@@ -87,6 +88,62 @@
 - 视觉一致性：颜色、间距、圆角、阴影统一来自设计 tokens，不硬编码色值。
 - 质量要求：提交前通过格式检查、Lint、类型检查、单元测试、E2E 与生产构建；测试断言用户可见结果，不 mock 被测核心逻辑。
 - 协作约束：共享 API 契约不可单方面改动；公共组件/tokens 由成员 B 维护；路由、API、Store 由成员 A 维护；所有合并通过 PR 与交叉审查。
+
+## 第 2 章 产品设计与系统架构
+
+### 2.1 信息架构与页面组织
+
+应用使用单页结构，路由由 URL hash 管理，避免静态托管环境需要服务端重写路径。看板是默认入口，设置页管理个人偏好和演示数据；新增页、详情页围绕单条投递记录展开。用户可从看板进入新增或详情，再返回看板查看状态统计和筛选结果。
+
+### 2.2 系统分层与数据流
+
+```text
+用户操作
+  → React 页面与公共 UI
+  → 页面状态 / 共享刷新回调
+  → Mock API（延迟、校验、错误注入）
+  → localStorage（投递记录、偏好、失败开关）
+```
+
+- 页面层：`src/App.tsx` 管理 hash 路由、看板、偏好、全局状态与刷新；`src/features/applications/` 提供创建表单和详情/编辑交互。
+- 共享组件：`src/components/ui/` 提供字段、按钮、状态标签、提示和弹窗；视觉变量集中在 `src/styles/tokens.css`。
+- 领域与数据层：`src/domain/` 定义实体、状态和校验规则；`src/api/mockApi.ts` 模拟异步接口并负责持久化。页面不直接访问 localStorage。
+- 一致性：写操作成功后调用共享刷新路径；看板列表与统计由同一份 `Application[]` 派生，详情与列表读取同一数据源。
+
+### 2.3 状态、异常和持久化边界
+
+状态转换由领域层允许转换表约束；无效日期、重复记录、终态锁定和存储失败通过明确的错误码与可见提示反馈。模拟接口失败开关用于复现异常，表单在失败时保留会话草稿。业务记录、偏好与故障开关分别存入契约定义的 localStorage 键；清空数据后保存空数组，刷新不会重新填充演示数据。
+
+### 2.4 响应式与可访问性交互
+
+样式使用统一 tokens；窄屏布局以 390px 视口作为主要验收尺寸。表单字段有可访问名称，错误提示使用 `alert` 语义，常规反馈使用 `status` 语义，确认弹窗支持键盘关闭与焦点管理。具体行为由公共组件测试和 Playwright 窄屏用例验证。
+
+## 第 3 章 系统实现与工程实践
+
+### 3.1 技术栈与目录职责
+
+项目采用 React 19、TypeScript、Vite 和 Node 22.22.2。Vitest/Testing Library 验证组件和领域行为，Playwright 驱动 Chromium 执行关键用户流程。核心目录职责如下：
+
+| 路径 | 职责 |
+| --- | --- |
+| `src/App.tsx` | hash 路由、看板/设置视图、列表筛选排序、全局刷新与反馈 |
+| `src/domain/` | 投递记录类型、状态定义、日期与字段校验 |
+| `src/api/mockApi.ts` | 延迟请求、错误注入、数据读写与 localStorage 持久化 |
+| `src/features/applications/` | 新增/编辑表单、详情、状态流转、草稿恢复与删除确认 |
+| `src/components/ui/`、`src/styles/` | 可复用组件和设计 tokens |
+| `e2e/`、`docs/evidence/` | 浏览器回归脚本、测试矩阵和阶段证据 |
+
+### 3.2 关键实现路径
+
+1. 看板从共享数据派生状态计数，按关键词、状态和排序偏好展示记录；偏好写入成功后更新页面，并由刷新读取持久化结果。
+2. 新建/编辑表单在提交前规范化文本和日期，领域/API 层再次验证，避免绕过页面时破坏数据约束。
+3. 状态更新使用集中定义的合法转换表；成功后刷新共享数据，确保详情、列表和统计同步。
+4. Mock API 通过故障开关返回可重复的失败；用户输入保存在 sessionStorage 草稿中，成功或取消后清除，避免页面切换导致失败输入丢失。
+5. 日期以本地日历日 `YYYY-MM-DD` 处理，不使用 UTC 日期截取；待投递和终态的日期在规范化阶段按契约清理。
+
+### 3.3 GitHub Pages 部署
+
+`.github/workflows/deploy-pages.yml` 在 `main` 更新或手动触发时，以 `.nvmrc` 指定的 Node 版本安装锁定依赖，执行格式、Lint、类型、单元测试和生产构建，然后发布 `dist/` 到 GitHub Pages。Vite 仅在 Pages 构建时使用仓库子路径 `/application-tracker-dashboard/`；本地开发保留根路径。首次部署须在仓库 **Settings → Pages** 将 Source 设为 **GitHub Actions**。部署完成后需打开线上地址、刷新并完成两条业务流程的线上验收，记录实际 URL、时间、浏览器和结果；当前线上验收仍待执行。
 
 ## 第 4 章 工程协作与代码质量
 
@@ -173,7 +230,7 @@ npm run build
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四协同待办（截至 2026-12-16）：PR #4、#5、#6 均已合并到 `main`（最新 `ef54413`）；PR #6 由 B 审查提出 `Request changes`（E2E 竞态 flaky），A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 复测通过并重新 `Approve`（review `6368703807`）；合并后 B 已在 `main` 上按 Node 22.22.2 重跑全套并更新测试证据（`phase4-test-matrix.md`：10 文件 49 单测、11 条 E2E、压测 16 passed；`phase3-b.md` 补充统一环境与最终结果说明）。后续待办：A 提供第 2、3、8 章素材、ACU/ADR、个人反思与个人报告以及线上 URL；部署前约定发布冻结时段并复测，B 负责线上流程二无痕验收；冻结后任何脚本或共享类型改动需通知对方复测。
+- 阶段四协同待办（截至 2026-12-16）：PR #4、#5、#6、#8 已合并；PR #6 的修复提交 `ea77f0c` 按 Node 22.22.2 复测通过并合入 `ef54413`。PR #8 补充了 B 对 PR #1/#6 的 AI 辅助审查记录、统一环境测试证据和 B 侧阶段四材料。部署配置由 PR #7 提交，待审查合入后由 A 启用 Pages、记录线上 URL 并完成流程一无痕验收；B 在 `docs/individual/B-phase4-materials.md` 核对个人材料并完成流程二线上验收；冻结后任何脚本或共享类型改动需通知双方复测。
 
 ## 第 5 章 测试与质量保障
 
@@ -239,7 +296,7 @@ npm run build
 
 ### 5.7 覆盖限制与改进计划
 
-- 当前没有 CI，检查结果由本地执行并写入证据文档；阶段四可在仓库允许的情况下补 GitHub Actions 自动跑 `format:check`、`lint`、`typecheck`、`test`、`build`。
+- GitHub Actions 部署工作流已由 PR #7 添加，合并后会在发布前执行格式、Lint、类型、单元测试、Chromium E2E 与生产构建；首次远端工作流运行结果仍待确认。
 - 浏览器脚本目前只跑 Chromium，后续可扩展到 Firefox/WebKit（需评估机器与时间成本）。
 - 尚未接入自动化无障碍扫描（如 axe），当前依靠语义角色与键盘交互用例覆盖关键可访问性。
 - 故障注入只覆盖 `MOCK_FAILURE`，未覆盖真实断网、慢请求和并发提交。
@@ -252,4 +309,44 @@ npm run build
 - [ ] 阶段四部署后线上 URL 无痕验收记录（A 跑流程一，B 跑流程二）
 - [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）与 PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）；摘要见 4.6
 - [ ] 终端/测试报告截图或导出文件（如课程检查要求）
-- [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/reports/personal-report-b.md`、`docs/evidence/phase3-b.md` 第 2 节）
+- [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/individual/B-phase4-materials.md`）
+
+## 第 6 章 AI 协作与技术决策
+
+### 6.1 ADR 索引
+
+| ADR | 决策 | 记录 |
+| --- | --- | --- |
+| ADR-001 | 使用 React、Vite、TypeScript 构建单页前端 | `docs/adr/ADR-001-frontend-stack.md` |
+| ADR-002 | 用 Mock API 与 localStorage 模拟异步数据服务和持久化 | `docs/adr/ADR-002-mock-persistence.md` |
+| ADR-003 | 用统一 tokens 和可访问公共组件保持界面一致 | `docs/adr/ADR-003-design-system.md` |
+| ADR-004 | 采用 Prettier、ESLint、Vitest、Playwright 的质量工具链 | `docs/adr/ADR-004-quality-tooling.md` |
+| ADR-005 | 用 GitHub Actions 发布 Vite 构建产物到 GitHub Pages | `docs/adr/ADR-005-github-pages-deployment.md` |
+
+### 6.2 成员 A 的 AI 协作记录
+
+成员 A 的 ACU 草稿和个人项目报告见 `docs/individual/A-project-report.md`。记录以真实任务、个人判断和可追溯验证为准；具体运行结果以对应 commit 和 CI/本地输出为证。成员 B 的 ACU、ADR、反思与答辩材料见 `docs/individual/B-phase4-materials.md`，由 B 本人确认后纳入最终稿。
+
+## 第 7 章 项目总结与反思
+
+### 7.1 项目总结
+
+本项目从统一投递记录模型出发，将看板、岗位表单/详情和个人偏好/数据管理组织为相互关联的三个模块。Mock API 让前端可在无真实服务端的条件下演示校验、持久化、失败注入与恢复；自动化测试覆盖核心流程和关键边界。阶段三代码已合入 `main`，阶段四正在完成部署与最终验收。
+
+### 7.2 个人反思
+
+- **成员 A：** 反思初稿在 `docs/individual/A-project-report.md`，请本人确认语气、事实和课程要求后提交。
+- **成员 B：** 成员 B 的个人反思与答辩要点见 `docs/individual/B-phase4-materials.md`，由 B 本人确认定稿。
+
+## 第 8 章 结论与后续改进
+
+第一版已实现以个人求职/实习投递为中心的三项关联模块和两条端到端流程，满足课程题目一强调的完整业务闭环。当前系统适用于个人演示和本地浏览器存储，不提供账号、多设备同步或真实招聘平台集成。下一步先完成 GitHub Pages 首次部署、线上刷新和流程验收，再归档最终测试矩阵与团队材料。后续可在明确需求后增加数据导入导出、真实后端、账号同步和更多浏览器/无障碍自动化覆盖。
+
+### 附录与提交核对
+
+- API 与字段规则：`docs/api-contract-v1.md`
+- 设计系统说明：`docs/design-system.md`
+- 测试矩阵：`docs/evidence/phase4-test-matrix.md`
+- 阶段一需求基线：`docs/phase1/requirements-draft.md`、`docs/phase1/requirements-review-b.md`
+- 部署流程和线上验收清单：`docs/phase4-deployment-and-handoff.md`
+- 最终提交前确认：线上地址真实可访问；测试数字与最终 commit 对应；A、B 各自的 ACU、反思与个人报告已补齐；PR/review/部署证据已归档。
