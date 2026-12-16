@@ -108,8 +108,9 @@
 | #1 | 成员 A | `feat/phase2-foundation` | 工程骨架、领域校验、Mock API、ADR-001/002 | 成员 B 提出 4 条意见（见 `docs/reviews/pr-1-review-b.md`）；A 在 `e122e81` 修复 | 合并 `4ed1d07` |
 | #2 | 成员 B | `feat/design-system-test-infra` | 设计系统、公共 UI、质量工具链、阶段二 27 个单测与 5 条 E2E、ADR-003/004 | 成员 A 审查后合并 | 合并 `6d140d4`（功能提交 `f4c922c`，基线格式化 `d3538c8`） |
 | #3 | 成员 B | `feat/application-detail-flow` | 新增/编辑表单、详情页、状态流转、撤回说明、删除二次确认、19 个单测与 4 条 E2E | 成员 A 审查后合并 | 合并 `a546391`（功能提交 `a48d90b`） |
-| #4 | 成员 B | `docs/phase1-archive-phase3-evidence` | 阶段一文档入仓、阶段三 B 侧证据与 ACU 初稿 | 待成员 A 审查 | 开放中（提交 `f99f903`） |
-| 待开 | 成员 A | `feat/application-date-regression` | 日期回归测试相关改动 | 待开 PR，成员 B 交叉审查 | 远端分支 `88b132f` |
+| #4 | 成员 B | `docs/phase1-archive-phase3-evidence` | 阶段一文档入仓、阶段三 B 侧证据与 ACU 初稿 | 成员 A 审查后合并 | 合并 `84619f7`（提交 `f99f903`） |
+| #5 | 成员 B | `docs/phase4-test-matrix-chapters` | 阶段四测试矩阵、项目文档第 1/4/5 章工作稿 | 成员 A 审查后合并 | 合并 `21802ad`（提交 `d9e8285`） |
+| #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 已 Approve，待合并（head `ea77f0c`） |
 
 ### 4.3 规范与质量工具链
 
@@ -150,9 +151,21 @@ npm run build
 
 修复提交 `e122e81` 由 B 复查后 PR #1 合并；`docs/reviews/pr-1-review-b.md` 保留了完整评审意见。阶段二首次运行 E2E 时的 `getByRole('status')` 严格模式冲突也在 `docs/evidence/phase2-b-baseline.md` 中记录了原因与修复。
 
-### 4.6 AI 辅助代码审查与采纳/拒绝记录（待补）
+### 4.6 AI 辅助代码审查与采纳/拒绝记录
 
-> 待补：按课程要求至少记录 2 次 AI 辅助代码审查及采纳/拒绝理由，并对应到 commit 或测试证据；补完后把记录放在 `docs/reviews/` 并在本节列出摘要。
+按课程要求记录至少 2 次 AI 辅助代码审查；AI 只用于辅助通读 diff、梳理可疑路径与生成检查清单，复现命令、根因结论和是否采纳由本人核对决定，原始记录保存在 `docs/reviews/`。
+
+**记录 1：PR #1 审查（`docs/reviews/pr-1-review-b.md`）**
+
+- 审查对象：A 的 `feat/phase2-foundation`（`src/App.tsx` 错误分支、`mockApi.ts` 错误码、`applicationValidation.ts`、`normalizeInput`）。
+- AI 参与与判断：AI 辅助通读错误分支与字段规范化路径，提出候选问题清单；本人逐条对照源码与流程二验收标准筛查，保留可复现的 4 条（设置页在错误态不渲染导致“模拟接口失败”无法关闭、待投递记录绕过 UI 时 `appliedAt` 未清理、`DUPLICATE` 错误码靠文案包含判断、下拉缺少可访问名称），剔除仅属风格偏好的建议。
+- 采纳结果：A 全部采纳并在 `e122e81` 修复，B 复查后 PR #1 合并 `4ed1d07`；对应回归覆盖见 `docs/evidence/phase3-b.md`（流程二草稿/失败恢复 E2E）与 `applicationFormModel.test.ts` 等单测。
+
+**记录 2：PR #6 审查（`docs/reviews/pr-6-review-b.md`）**
+
+- 审查对象：A 的 `feat/board-search-preferences`（`src/App.tsx` 搜索/偏好/刷新逻辑、`mockApi.ts` 日期归一化、`e2e/board-preferences.spec.ts`）。
+- AI 参与与判断：AI 辅助梳理 `refresh` → `updatePreferences` → 阈值输入框 `onBlur` 的数据流，定位竞态条件；本人实际执行全套检查与重复压测复现（`npm run test:e2e` 出现 `10 passed + 1 flaky`；`npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` 出现 `15 passed + 1 flaky`，均为 `Expected 1 / Received 3`），并核对失败快照与源码行号后才写入评审意见。
+- 采纳/拒绝：拒绝“依赖 Playwright retry 或调大超时把 flaky 当通过”的做法，要求从 `refresh` 覆盖编辑草稿与 `onBlur` 读取过期 state 的根因修复并补稳定性回归；起初在 PR #6 提交 `Request changes`（review `6365746191`）。A 随后在 `ea77f0c` 采纳全部修复方向并补充回归断言与 `.nvmrc`/`engines`（Node 22.22.2）；B 按 Node 22.22.2 复测通过（49 单测、11 E2E 全过、`board-preferences.spec.ts --repeat-each=8` 16 passed，0 flaky），重新提交 `Approve`（review `6368703807`），待合并后更新测试证据。
 
 ### 4.7 冲突预防与沟通机制
 
@@ -160,7 +173,7 @@ npm run build
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四协同待办：A 开 `feat/application-date-regression` 的 PR 供 B 审查；A 合并 PR #4；A 提供第 2、3、8 章素材与线上 URL；部署前约定发布冻结时段，B 负责线上流程二复测；冻结后任何脚本或共享类型改动需通知对方复测。
+- 阶段四协同待办（截至 2026-12-16）：PR #4、#5 已由 A 审查合并；PR #6（含 A 的日期归一化回归）B 初次审查提交 `Request changes`，A 在 `ea77f0c` 修复竞态并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过（10 文件 49 单测、11 条 E2E、压测 16 passed）并重新提交 `Approve`（review `6368703807`），待合并；合并后 B 按 Node 22.22.2 更新测试证据（`phase4-test-matrix.md`、`phase3-b.md` 环境与结果）；A 提供第 2、3、8 章素材、ACU/ADR、个人反思与个人报告以及线上 URL；部署前约定发布冻结时段并复测，B 负责线上流程二无痕验收；冻结后任何脚本或共享类型改动需通知对方复测。
 
 ## 第 5 章 测试与质量保障
 
@@ -224,12 +237,13 @@ npm run build
 - 浏览器脚本目前只跑 Chromium，后续可扩展到 Firefox/WebKit（需评估机器与时间成本）。
 - 尚未接入自动化无障碍扫描（如 axe），当前依靠语义角色与键盘交互用例覆盖关键可访问性。
 - 故障注入只覆盖 `MOCK_FAILURE`，未覆盖真实断网、慢请求和并发提交。
-- 成员 A 的 `feat/application-date-regression` 分支尚未开 PR；合入后需补充日期边界回归用例并重跑全量矩阵。
+- 成员 A 的日期归一化回归用例随 PR #6 提测（`src/api/mockApi.test.ts` 3 条）；PR #6 另含 `board-preferences` 2 条 E2E。当前 PR #6 存在 1 个待修竞态（`e2e/board-preferences.spec.ts:18` flaky），合入后需在统一 Node 版本下重跑全量并更新测试矩阵（预计 10 文件 49 单测、11 条 E2E）。
 - 截图类证据（终端检查、Playwright 报告、线上无痕验收）需在阶段四部署后补齐。
 
 ### 5.8 待补测试与证据清单
 
-- [ ] A 的日期回归 PR 审查与合入后回归矩阵更新
+- [ ] PR #6 修复竞态后复测合并，并在统一 Node 版本下重跑、更新测试矩阵（49 单测 / 11 E2E）
 - [ ] 阶段四部署后线上 URL 无痕验收记录（A 跑流程一，B 跑流程二）
-- [ ] 至少 2 次 AI 辅助代码审查记录的补齐与对应 commit 核对
+- [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`）与 PR #6（`docs/reviews/pr-6-review-b.md`，采纳结果待修复后回填）；摘要见 4.6
 - [ ] 终端/测试报告截图或导出文件（如课程检查要求）
+- [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/reports/personal-report-b.md`、`docs/evidence/phase3-b.md` 第 2 节）
