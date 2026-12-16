@@ -1,14 +1,12 @@
-# 求职 / 实习投递进度追踪看板 项目文档（工作稿）
+# 求职 / 实习投递进度追踪看板 项目文档
 
 - 课程：Web 编程期末大作业（题目一）
 - 小组成员：成员 A（Leejing47）、成员 B（cyk666666-source）
 - Git 仓库：https://github.com/Leejing47/application-tracker-dashboard
-- 线上地址：部署工作流已准备；待合并后启用 GitHub Pages 并完成线上验收
-- 文档状态：阶段四工作稿 v0.2（2026-12-16）
-  - 本稿包含成员 B 主笔的第 1、4、5 章；
-  - 第 2、3、8 章由成员 A 补充；
-  - 第 6、7 章含个人材料，须由 A、B 分别提供自己的 ACU、ADR 和反思，再由 B 统合；
-  - 线上地址、线上验收、最新测试数字及 AI 审查记录需依据实际执行结果更新，提交版前清理未完成标记。
+- 线上地址：<https://leejing47.github.io/application-tracker-dashboard/>
+- 文档状态：定稿 v1.0（2026-12-16）
+  - 第 1、4、5 章由成员 B 主笔，第 2、3、8 章由成员 A 补充，第 6、7 章由双方个人材料统合；
+  - 线上地址、无痕验收、测试数字与 AI 审查记录均依据实际执行结果填写，证据见 `docs/evidence/`、`docs/evidence/online-flow2/` 与 `docs/reviews/`。
 
 ## 第 1 章 项目概述与需求分析
 
@@ -143,7 +141,7 @@
 
 ### 3.3 GitHub Pages 部署
 
-`.github/workflows/deploy-pages.yml` 在 `main` 更新或手动触发时，以 `.nvmrc` 指定的 Node 版本安装锁定依赖，执行格式、Lint、类型、单元测试和生产构建，然后发布 `dist/` 到 GitHub Pages。Vite 仅在 Pages 构建时使用仓库子路径 `/application-tracker-dashboard/`；本地开发保留根路径。首次部署须在仓库 **Settings → Pages** 将 Source 设为 **GitHub Actions**。部署完成后需打开线上地址、刷新并完成两条业务流程的线上验收，记录实际 URL、时间、浏览器和结果；当前线上验收仍待执行。
+`.github/workflows/deploy-pages.yml` 在 `main` 更新或手动触发时，以 `.nvmrc` 指定的 Node 版本安装锁定依赖，执行格式、Lint、类型、单元测试和生产构建，然后发布 `dist/` 到 GitHub Pages。Vite 仅在 Pages 构建时使用仓库子路径 `/application-tracker-dashboard/`；本地开发保留根路径。仓库 **Settings → Pages** 的 Source 已设为 **GitHub Actions**。PR #7 合并（`bc7ff72`）后首次部署成功：Actions run `49818048407` 于 2026-12-16T14:19:23Z–14:21:18Z 完成 build 与 deploy（`success`），线上地址为 <https://leejing47.github.io/application-tracker-dashboard/>（HTTP 200），资源前缀为 `/application-tracker-dashboard/assets/`。部署后成员 B 已在全新浏览器上下文（等价无痕）完成线上流程二无痕验收，并补充核验流程一线上路径，结果与截图见 5.8、`docs/evidence/online-flow2/` 与 `docs/phase4-deployment-and-handoff.md`。
 
 ## 第 4 章 工程协作与代码质量
 
@@ -168,6 +166,8 @@
 | #4 | 成员 B | `docs/phase1-archive-phase3-evidence` | 阶段一文档入仓、阶段三 B 侧证据与 ACU 初稿 | 成员 A 审查后合并 | 合并 `84619f7`（提交 `f99f903`） |
 | #5 | 成员 B | `docs/phase4-test-matrix-chapters` | 阶段四测试矩阵、项目文档第 1/4/5 章工作稿 | 成员 A 审查后合并 | 合并 `21802ad`（提交 `d9e8285`） |
 | #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 合并 `ef54413`（功能提交 `fe0514a`、日期归一化测试 `ba862e0b`、修复 `ea77f0c`） |
+| #7 | 成员 A | `feat/phase4-deployment-docs` | GitHub Pages 部署工作流、`vite.config.ts` 子路径配置、ADR-005、部署交接文档、项目文档第 2/3/6/7/8 章、A 个人报告 | 成员 B 初审 Request changes（review `6370471459`，指出第 4 章标题重复、与 PR #8 同文件冲突、测试计时与实测不一致）；A rebase 到 `9376f35` 并在 `8be518f` 修复；B 按 Node 22.22.2 复测通过并复审 Approve（review `6372994975`）；见 `docs/reviews/pr-7-review-b.md` | 合并 `bc7ff72`（首次 Pages 部署 run `49818048407` 成功） |
+| #8 | 成员 B | `docs/pr-6-review-b` | PR #6 审查记录、B 个人报告、PR #1/#6 AI 审查记录整理、阶段四测试矩阵与 B 侧材料 | 成员 A 审查后 Approve（review `6372368101`） | 合并 `9376f35` |
 
 ### 4.3 规范与质量工具链
 
@@ -224,13 +224,19 @@ npm run build
 - AI 参与与判断：AI 辅助梳理 `refresh` → `updatePreferences` → 阈值输入框 `onBlur` 的数据流，定位竞态条件；本人实际执行全套检查与重复压测复现（`npm run test:e2e` 出现 `10 passed + 1 flaky`；`npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` 出现 `15 passed + 1 flaky`，均为 `Expected 1 / Received 3`），并核对失败快照与源码行号后才写入评审意见。
 - 采纳/拒绝：拒绝“依赖 Playwright retry 或调大超时把 flaky 当通过”的做法，要求从 `refresh` 覆盖编辑草稿与 `onBlur` 读取过期 state 的根因修复并补稳定性回归；起初在 PR #6 提交 `Request changes`（review `6365746191`）。A 随后在 `ea77f0c` 采纳全部修复方向并补充回归断言与 `.nvmrc`/`engines`（Node 22.22.2）；B 按 Node 22.22.2 复测通过（49 单测、11 E2E 全过、`board-preferences.spec.ts --repeat-each=8` 16 passed，0 flaky），重新提交 `Approve`（review `6368703807`）。PR #6 已合并 `ef54413`；B 随后在 `main`（`ef54413`）上按 Node 22.22.2 重跑全套并更新测试证据。
 
+**记录 3：PR #7 审查（`docs/reviews/pr-7-review-b.md`）**
+
+- 审查对象：A 的 `feat/phase4-deployment-docs`（`.github/workflows/deploy-pages.yml`、`vite.config.ts`、项目文档第 2/3/6/7/8 章、测试矩阵末句与部署文档）。
+- AI 参与与判断：AI 辅助通读 workflow 权限、`base` 条件与文档 diff；本人在 Node 22.22.2 下隔离检出复测格式、Lint、类型、49 条单测、11 条 E2E 与两种构建，核对出第 4 章标题重复、与 B 的文档 PR #8 同文件冲突、测试计时与实测不一致等阻断项，提交 `Request changes`（review `6370471459`）。
+- 采纳/拒绝：拒绝“部署配置能跑就先合并文档”的妥协，要求 A 先 rebase 保留 B 已核对的 4.6 审查记录与测试证据并修复文档；A 在 `8be518f` 修复后，B 复测通过（49 单测、11 E2E 0 flaky、本地与 Pages 构建均通过）并复审 `Approve`（review `6372994975`），PR #7 合并 `bc7ff72` 并成功部署 Pages。
+
 ### 4.7 冲突预防与沟通机制
 
 - 契约冻结：字段、状态流转、错误码与响应文案先写入 `docs/api-contract-v1.md` 再实现；修改契约需先说明旧/新字段、调用方与迁移影响。
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四协同待办（截至 2026-12-16）：PR #4、#5、#6、#8 已合并；PR #6 的修复提交 `ea77f0c` 按 Node 22.22.2 复测通过并合入 `ef54413`。PR #8 补充了 B 对 PR #1/#6 的 AI 辅助审查记录、统一环境测试证据和 B 侧阶段四材料。部署配置由 PR #7 提交，待审查合入后由 A 启用 Pages、记录线上 URL 并完成流程一无痕验收；B 在 `docs/individual/B-phase4-materials.md` 核对个人材料并完成流程二线上验收；冻结后任何脚本或共享类型改动需通知双方复测。
+- 阶段四收尾记录（截至 2026-12-16）：PR #4、#5、#6、#8、#7 均已合并；PR #6 的修复提交 `ea77f0c` 按 Node 22.22.2 复测通过并合入 `ef54413`；PR #8 补充了 B 对 PR #1/#6 的 AI 审查记录、统一环境测试证据和 B 侧材料，合并 `9376f35`；PR #7 经 B 复审 Approve（review `6372994975`）后合并 `bc7ff72`，A 启用 Pages 并完成首次部署（run `49818048407` 成功）。B 已在线上完成流程二无痕验收并补充核验流程一（证据见 `docs/evidence/online-flow2/`），并把 B 的 ACU、ADR 核对与个人反思统合进第 6、7 章；冻结后任何脚本或共享类型改动需通知双方复测。
 
 ## 第 5 章 测试与质量保障
 
@@ -246,7 +252,7 @@ npm run build
 - 环境：Windows（本地） / **Node v22.22.2**（`.nvmrc`，`package.json` 的 `engines` 为 `>=22.22.2 <23`） / npm 10.9.7；Vitest 5.1.2 + jsdom + Testing Library；Playwright 1.66.0 + Chromium 160.0.8195.19。说明：PR #6 审查首轮复现 flaky 时曾用 Node v26.13.0 / npm 11.20.0；统一版本后已执行 `npm ci` 重装依赖并重跑全部检查。
 - 执行命令：`npm test`（单测）、`npm run test:e2e`（E2E，自动启动 `http://127.0.0.1:4173`）、`npm run format:check`、`npm run lint`、`npm run typecheck`、`npm run build`。
 - 依赖安装：`npm ci` 安装依赖；E2E 首次运行前执行 `npx playwright install chromium`。
-- 计时与稳定性：PR #6 合并后（`main` @ `ef54413`）全量运行中，Vitest 49 个用例耗时 49.93s，Playwright 11 条耗时 15.0s（0 flaky）；`e2e/board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s）。脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
+- 计时与稳定性：PR #6 合并后（`main` @ `ef54413`）全量运行中，Vitest 49 个用例耗时 49.93s，Playwright 11 条耗时 15.0s（0 flaky）；`e2e/board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s）。PR #7 复审时（head `8be518f`，合并于 `bc7ff72`，代码与 `ef54413` 一致）在相同 Node 22.22.2 环境下复测，Vitest 49 个用例耗时 58.55s，Playwright 11 条耗时 14.7s（0 flaky）。脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
 
 ### 5.3 单元测试覆盖摘要
 
@@ -274,17 +280,18 @@ npm run build
 
 ### 5.5 最近一次验证结果
 
-最近一次全量验证：`main` @ `ef54413`（PR #6 合并后），Windows / Node v22.22.2（`.nvmrc`）/ npm 10.9.7。
+最近一次全量验证：PR #7 head `8be518f`（已合并为 `main` @ `bc7ff72`，代码与 `ef54413` 一致），Windows / Node v22.22.2（`.nvmrc`）/ npm 10.9.7。
 
 | 检查 | 命令 | 结果 | 证据位置 |
 | --- | --- | --- | --- |
-| 格式 | `npm run format:check` | 通过 | `docs/evidence/phase4-test-matrix.md` |
-| Lint | `npm run lint` | 通过（退出码 0） | `docs/evidence/phase4-test-matrix.md` |
-| 类型 | `npm run typecheck` | 通过 | `docs/evidence/phase4-test-matrix.md` |
-| 单测 | `npm test` | 10 文件 / 49 用例全部通过（49.93s） | `docs/evidence/phase4-test-matrix.md` |
-| E2E | `npm run test:e2e` | 11 用例全部通过（15.0s，0 flaky） | `docs/evidence/phase4-test-matrix.md` |
-| E2E 压测 | `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` | 16 用例全部通过（20.0s） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-6-review-b.md` |
-| 构建 | `npm run build` | 成功（`dist` css 16.50 kB / js 258.19 kB，gzip js 80.72 kB） | `docs/evidence/phase4-test-matrix.md` |
+| 格式 | `npm run format:check` | 通过 | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| Lint | `npm run lint` | 通过（退出码 0） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| 类型 | `npm run typecheck` | 通过 | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| 单测 | `npm test` | 10 文件 / 49 用例全部通过（58.55s） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| E2E | `npm run test:e2e` | 11 用例全部通过（14.7s，0 flaky） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| E2E 压测 | `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` | 16 用例全部通过（20.0s，PR #6 复测） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-6-review-b.md` |
+| 构建 | `npm run build` | 成功（`dist` css 16.50 kB / js 258.19 kB，gzip js 80.72 kB） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-7-review-b.md` |
+| Pages 构建 | `GITHUB_PAGES=true npm run build` | 成功，`dist/index.html` 资源前缀 `/application-tracker-dashboard/assets/` | `docs/reviews/pr-7-review-b.md` |
 
 ### 5.6 缺陷与回归记录摘要
 
@@ -296,20 +303,20 @@ npm run build
 
 ### 5.7 覆盖限制与改进计划
 
-- GitHub Actions 部署工作流已由 PR #7 添加，合并后会在发布前执行格式、Lint、类型、单元测试、Chromium E2E 与生产构建；首次远端工作流运行结果仍待确认。
+- GitHub Actions 部署工作流已由 PR #7 添加，合并后会在发布前执行格式、Lint、类型、单元测试、Chromium E2E 与生产构建；首次远端运行（run `49818048407`，`main` @ `bc7ff72`）build 与 deploy 全部成功，并已在线上完成无痕验收。
 - 浏览器脚本目前只跑 Chromium，后续可扩展到 Firefox/WebKit（需评估机器与时间成本）。
 - 尚未接入自动化无障碍扫描（如 axe），当前依靠语义角色与键盘交互用例覆盖关键可访问性。
 - 故障注入只覆盖 `MOCK_FAILURE`，未覆盖真实断网、慢请求和并发提交。
 - PR #6 的日期归一化回归（`src/api/mockApi.test.ts` 3 条）与看板偏好（`e2e/board-preferences.spec.ts` 2 条）已随 `ef54413` 合并；其竞态 flaky 修复与回归已在 Node 22.22.2 下复测，并补入矩阵 U-47~U-49、E-10~E-11。当前全量矩阵为 10 文件 49 单测、11 条 E2E。
-- 截图类证据（终端检查、Playwright 报告、线上无痕验收）需在阶段四部署后补齐。
+- 截图与日志类证据（终端检查记录于审查文档，线上无痕验收见 `docs/evidence/online-flow2/`：流程二 01–11 截图与 `acceptance-log.json`、补充流程一 12–19 截图与 `flow1-log.json`）已归档。
 
-### 5.8 待补测试与证据清单
+### 5.8 测试与验收证据清单
 
 - [x] PR #6 修复竞态后复测合并，并在统一 Node 22.22.2 下重跑、更新测试矩阵（49 单测 / 11 E2E）
-- [ ] 阶段四部署后线上 URL 无痕验收记录（A 跑流程一，B 跑流程二）
-- [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）与 PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）；摘要见 4.6
-- [ ] 终端/测试报告截图或导出文件（如课程检查要求）
-- [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/individual/B-phase4-materials.md`）
+- [x] 阶段四部署后线上 URL 无痕验收记录：线上地址 <https://leejing47.github.io/application-tracker-dashboard/>，部署 commit `bc7ff72`，Actions run `49818048407`；成员 B 以全新 Chromium 浏览器上下文完成流程二 9 步全部通过（0 控制台错误），并补充核验流程一 8 步全部通过；证据见 `docs/evidence/online-flow2/`（19 张步骤截图、`acceptance-log.json`、`flow1-log.json`）与 `docs/phase4-deployment-and-handoff.md`
+- [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）、PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）与 PR #7 文档审查（`docs/reviews/pr-7-review-b.md`，A 在 `8be518f` 修复，B 复审 Approve，合并 `bc7ff72`）；摘要见 4.6
+- [x] 终端/测试报告截图或导出文件：线上验收日志 `docs/evidence/online-flow2/acceptance-log.json` 与步骤截图已归档，本地复测结果记录于 `docs/reviews/pr-7-review-b.md`、`docs/reviews/pr-6-review-b.md` 与 `docs/evidence/phase4-test-matrix.md`
+- [x] B 个人报告与 ACU 表述本人核对定稿（`docs/individual/B-phase4-materials.md`、`docs/reports/personal-report-b.md`）
 
 ## 第 6 章 AI 协作与技术决策
 
@@ -325,22 +332,48 @@ npm run build
 
 ### 6.2 成员 A 的 AI 协作记录
 
-成员 A 的 ACU 草稿和个人项目报告见 `docs/individual/A-project-report.md`。记录以真实任务、个人判断和可追溯验证为准；具体运行结果以对应 commit 和 CI/本地输出为证。成员 B 的 ACU、ADR、反思与答辩材料见 `docs/individual/B-phase4-materials.md`，由 B 本人确认后纳入最终稿。
+成员 A 的完整 ACU 与个人项目报告见 `docs/individual/A-project-report.md`，其自述使用的 AI 工具为 Codex（GPT-6）。三条 ACU 要点如下：
+
+- **ACU-A1 偏好编辑竞态修复**：依据 B 的评审意见，让 AI 辅助定位 `src/App.tsx` 中偏好草稿、刷新回调与失焦保存之间的竞态；A 采纳保存时读取当前输入值、避免无关刷新并补回归断言的建议，经 `ea77f0c` 修复并在 Node 22.22.2 下复测（49 单测、11 E2E、压测 16/16）通过。
+- **ACU-A2 GitHub Pages 子路径部署**：由 AI 辅助提出用 Actions 发布 `dist/`、仅在 Pages 构建时设置 Vite `base` 的方案；A 保留 hash 路由、不引入服务端重写，落地 `.github/workflows/deploy-pages.yml`、`vite.config.ts` 与 ADR-005；B 在 PR #7 审查中核对 `base` 条件与 workflow 权限，合并 `bc7ff72` 后 run `49818048407` 部署成功。
+- **ACU-A3 核对团队文档与仓库版本一致性**：让 AI 协助比对 Git 合并记录与文档，指出并修正过期的合并表、测试数量和部署地址状态；A 以 merge commit 与 PR 记录为准，不把待部署地址写成已上线。PR #7 交付经 B 复审（review `6372994975`）后合并。
+
+### 6.3 成员 B 的 ADR 核对与 AI 协作记录
+
+完整材料见 `docs/individual/B-phase4-materials.md` 与 `docs/reports/personal-report-b.md`。成员 B 使用的 AI 工具为 TraeCode 编程助手（Trae CN），以下两条 ACU 已由本人核对定稿：
+
+**ACU-B1：Windows 大小写不敏感导致表单模型与组件同名冲突（阶段三）**
+
+- **任务与情境**：实现新增/编辑表单时，模型文件命名 `applicationForm.ts`、组件文件 `ApplicationForm.tsx`；`npm run typecheck` 调整后报 `TS1261/TS1149`，提示两文件仅大小写不同。
+- **Prompt / AI 参与**：把报错原文与两个文件路径交给 AI，AI 判断为 Windows 文件系统大小写不敏感导致的路径冲突，建议将模型文件改名为 `applicationFormModel.ts` 并同步更新导入。
+- **我的判断**：接受改名，拒绝把模型函数合并进组件文件——组件文件只导出组件符合 `react-refresh/only-export-components` 约束，模型独立便于单测直接导入，改名成本更低且不改变对外组件名。
+- **修改与验证证据**：重命名并更新 `ApplicationForm.tsx`、`ApplicationDetail.tsx` 导入；`npm run typecheck`、`npm run lint` 通过，`npx vitest run src/features/applications` 19 个用例通过；对应提交 `a48d90b`。
+
+**ACU-B2：模拟接口失败后跨路由保留未提交输入（阶段三）**
+
+- **任务与情境**：流程二要求“提交失败 → 展示错误并保留输入 → 跳转设置页关闭模拟接口失败 → 返回该记录重试成功”；跨路由会卸载表单/详情组件，仅用组件内 `useState` 保存的输入会丢失。
+- **Prompt / AI 参与**：描述流程二与组件卸载约束后，AI 比较“状态提升到 `App`”“URL 参数”“`sessionStorage` 草稿”三种方案，建议按表单实例保存会话草稿（`jobtrack.draft.application.new.v1`、`jobtrack.draft.application.<id>.v1`、`jobtrack.draft.transition.<id>.v1`），成功或取消时清除。
+- **我的判断**：采纳 `sessionStorage` 草稿；拒绝 URL 参数（暴露长文本、污染路由、字段变更难以校验），也拒绝修改 A 负责的 `App` 全局状态（越过文件所有权并牵动共享接口）。草稿属于会话级临时数据，不写入业务 `localStorage` 契约键，恢复时仍做类型与合法状态校验。
+- **修改与验证证据**：新增 `sessionDraft.ts` 及表单/详情草稿恢复逻辑；单测覆盖草稿恢复与取消清除、失败后重试；E2E 流程二覆盖“开启失败保存失败 → 关闭失败返回 → 恢复输入保存成功 → 看板同步”，阶段三 9 条 E2E 全部通过，最终基线 11 条 E2E 通过；对应提交 `a48d90b`。
+
+**ADR 核对**：B 主笔 ADR-003（设计系统：tokens 与可访问公共组件）与 ADR-004（Prettier/ESLint/Vitest/Playwright 工具链），对应提交 `f4c922c`；参与并遵循 ADR-001/002 契约，在 PR #7 审查中核对 ADR-005 的 `base` 条件、workflow 权限与产物路径。
+
+**独立判断与拒绝**：PR #6 审查中拒绝依赖 Playwright retry 或调大超时掩盖 flaky，要求从 `refresh` 覆盖编辑态与 `onBlur` 读取过期 state 的根因修复并补稳定性回归（`Request changes` review `6365746191`；A 在 `ea77f0c` 修复后 B 复测通过并 `Approve`，review `6368703807`）。PR #7 审查中拒绝“代码能跑就放过文档错误”，初审 `Request changes`（review `6370471459`），A 在 `8be518f` 修复后复审通过并 `Approve`（review `6372994975`）。
 
 ## 第 7 章 项目总结与反思
 
 ### 7.1 项目总结
 
-本项目从统一投递记录模型出发，将看板、岗位表单/详情和个人偏好/数据管理组织为相互关联的三个模块。Mock API 让前端可在无真实服务端的条件下演示校验、持久化、失败注入与恢复；自动化测试覆盖核心流程和关键边界。阶段三代码已合入 `main`，阶段四正在完成部署与最终验收。
+本项目从统一投递记录模型出发，将看板、岗位表单/详情和个人偏好/数据管理组织为相互关联的三个模块。Mock API 让前端可在无真实服务端的条件下演示校验、持久化、失败注入与恢复；自动化测试覆盖核心流程和关键边界。阶段三代码已合入 `main`，阶段四已完成 GitHub Pages 部署（`main` @ `bc7ff72`，Actions run `49818048407`）与线上无痕验收（B 流程二 9 步、补充流程一 8 步全部通过），最终测试矩阵与团队材料已归档。
 
 ### 7.2 个人反思
 
-- **成员 A：** 反思初稿在 `docs/individual/A-project-report.md`，请本人确认语气、事实和课程要求后提交。
-- **成员 B：** 成员 B 的个人反思与答辩要点见 `docs/individual/B-phase4-materials.md`，由 B 本人确认定稿。
+- **成员 A**：认识到前端共享数据的一致性不只取决于 API 是否写入成功，也取决于用户编辑草稿、异步读取和刷新时机如何协调；PR #6 的评审推动把偏好保存路径补上连续交互回归而非只看一次最终页面；文档与实现版本需要同步，线上未执行的步骤不能写成已完成。完整反思见 `docs/individual/A-project-report.md` 第 4 节。
+- **成员 B**：有效做法是契约先行、按用户可见文本和语义角色写断言、把失败当主路径设计（草稿保留、失败可重试、错误态仍可关闭失败开关）、审查结论附可复现命令与源码证据；不足在于阶段二只盯正常路径漏掉错误态下设置页不可达等状态组合，曾忽视 Playwright 本地 `1 flaky` 退出码仍为 0 的隐患（后续用 `--repeat-each=8` 压测），以及 Windows 大小写不敏感引发 TS1261/TS1149 的命名教训；可迁移经验是任何异步交互都要检查“请求返回时用户已经做了什么”，AI 用于发散、清单与可疑点提示，用测试输出和源码证据收敛。完整反思见 `docs/reports/personal-report-b.md` 第 5 节与 `docs/individual/B-phase4-materials.md` 第 4 节。
 
 ## 第 8 章 结论与后续改进
 
-第一版已实现以个人求职/实习投递为中心的三项关联模块和两条端到端流程，满足课程题目一强调的完整业务闭环。当前系统适用于个人演示和本地浏览器存储，不提供账号、多设备同步或真实招聘平台集成。下一步先完成 GitHub Pages 首次部署、线上刷新和流程验收，再归档最终测试矩阵与团队材料。后续可在明确需求后增加数据导入导出、真实后端、账号同步和更多浏览器/无障碍自动化覆盖。
+第一版已实现以个人求职/实习投递为中心的三项关联模块和两条端到端流程，满足课程题目一强调的完整业务闭环。当前系统适用于个人演示和本地浏览器存储，不提供账号、多设备同步或真实招聘平台集成。阶段四已完成 GitHub Pages 首次部署（<https://leejing47.github.io/application-tracker-dashboard/>，`bc7ff72`，run `49818048407`）、线上无痕流程验证、最终测试矩阵与团队材料归档。后续可在明确需求后增加数据导入导出、真实后端、账号同步和更多浏览器/无障碍自动化覆盖。
 
 ### 附录与提交核对
 
@@ -348,5 +381,12 @@ npm run build
 - 设计系统说明：`docs/design-system.md`
 - 测试矩阵：`docs/evidence/phase4-test-matrix.md`
 - 阶段一需求基线：`docs/phase1/requirements-draft.md`、`docs/phase1/requirements-review-b.md`
-- 部署流程和线上验收清单：`docs/phase4-deployment-and-handoff.md`
-- 最终提交前确认：线上地址真实可访问；测试数字与最终 commit 对应；A、B 各自的 ACU、反思与个人报告已补齐；PR/review/部署证据已归档。
+- 部署流程和线上验收记录：`docs/phase4-deployment-and-handoff.md`
+- 线上无痕验收证据：`docs/evidence/online-flow2/acceptance-log.json`、`flow1-log.json` 与步骤截图 01–19
+- 交叉审查记录：`docs/reviews/pr-1-review-b.md`、`docs/reviews/pr-6-review-b.md`、`docs/reviews/pr-7-review-b.md`
+- 个人材料：`docs/reports/personal-report-b.md`、`docs/individual/B-phase4-materials.md`、`docs/individual/A-project-report.md`
+- 最终提交核对：
+  - [x] 线上地址真实可访问：<https://leejing47.github.io/application-tracker-dashboard/>（HTTP 200，Actions run `49818048407` 成功）
+  - [x] 测试数字与最终 commit 对应：`main` @ `bc7ff72`（代码同 `8be518f`/`ef54413`），10 文件 49 单测、11 条 E2E、本地与 Pages 构建均通过
+  - [x] A、B 各自的 ACU、反思与个人报告已补齐：第 6、7 章与双方个人报告
+  - [x] PR/review/部署证据已归档：PR #1/#6/#7 审查记录、`docs/evidence/online-flow2/`、Actions run `49818048407`

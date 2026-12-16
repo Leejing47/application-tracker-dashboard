@@ -4,7 +4,7 @@
 
 ## 项目状态
 
-阶段一、阶段二已完成；阶段三的看板搜索筛选、个人展示偏好、日期规范化回归及并发保存修复均已合入 `main`（PR #6，merge commit `ef54413`）。阶段四正在补充 GitHub Pages 部署流水线、文档和线上验收证据。
+阶段一至阶段三已完成，阶段四的 GitHub Pages 部署流水线、文档与线上验收也已收尾：PR #6 合并 `ef54413`，PR #8 合并 `9376f35`，PR #7 的部署配置合并 `bc7ff72` 后首次 Actions 运行（run `49818048407`，2026-12-16T14:19:23Z–14:21:18Z）成功发布到 GitHub Pages；成员 B 已在全新浏览器上下文完成线上流程二无痕验收，并补充核验流程一线上路径，证据见 `docs/evidence/online-flow2/`。
 
 ## 目标用户与核心场景
 
@@ -36,11 +36,11 @@
 ## 项目链接
 
 - Git 仓库：https://github.com/Leejing47/application-tracker-dashboard
-- 在线演示：待合入部署配置并在 GitHub 仓库 Settings → Pages 选择 GitHub Actions 后生成
+- 在线演示：<https://leejing47.github.io/application-tracker-dashboard/>
 
 ## 构建与部署
 
-项目使用 GitHub Actions 将 `main` 分支构建并发布到 GitHub Pages。发布前会执行格式检查、Lint、类型检查、单元测试、Chromium E2E 和生产构建。首次部署前，仓库管理员需在 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**。部署成功后，页面地址为 `https://leejing47.github.io/application-tracker-dashboard/`；确认线上可访问后，再将该地址写入本文档和项目报告。
+项目使用 GitHub Actions 将 `main` 分支构建并发布到 GitHub Pages。发布前会执行格式检查、Lint、类型检查、单元测试、Chromium E2E 和生产构建。仓库 **Settings → Pages → Build and deployment** 的 **Source** 已设为 **GitHub Actions**；2026-12-16 首次部署成功（[Actions run 49818048407](https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407)，部署 commit `bc7ff72`，build 与 deploy 均 `success`），线上页面地址为 <https://leejing47.github.io/application-tracker-dashboard/>。
 
 本地开发仍使用根路径，运行 `npm ci`、`npm run dev`；生产构建命令为 `npm run build`。Node 版本以 `.nvmrc` 和 `package.json` 的 `engines` 为准。
 
