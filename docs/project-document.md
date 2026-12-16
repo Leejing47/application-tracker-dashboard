@@ -313,7 +313,7 @@ npm run build
 ### 5.8 测试与验收证据清单
 
 - [x] PR #6 修复竞态后复测合并，并在统一 Node 22.22.2 下重跑、更新测试矩阵（49 单测 / 11 E2E）
-- [x] 阶段四部署后线上 URL 无痕验收记录：线上地址 <https://leejing47.github.io/application-tracker-dashboard/>，部署 commit `bc7ff72`，Actions run `49818048407`；成员 B 以全新 Chromium 浏览器上下文完成流程二 9 步全部通过（0 控制台错误），并补充核验流程一 8 步全部通过；证据见 `docs/evidence/online-flow2/`（19 张步骤截图、`acceptance-log.json`、`flow1-log.json`）与 `docs/phase4-deployment-and-handoff.md`
+- [x] 阶段四部署后线上 URL 无痕验收记录：线上地址 <https://leejing47.github.io/application-tracker-dashboard/>，部署 commit `bc7ff72`，Actions run `49818048407`；成员 B 以全新 Chromium 浏览器上下文完成流程二 9 步全部通过（0 控制台错误），并补充核验流程一 8 步全部通过；证据见 `docs/evidence/online-flow2/`（19 张步骤截图、`acceptance-log.json`、`flow1-log.json`）与 `docs/phase4-deployment-and-handoff.md`；成员 A 的线上流程一记录与双方验收汇总见 `docs/evidence/phase4-online-acceptance.md`
 - [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）、PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）与 PR #7 文档审查（`docs/reviews/pr-7-review-b.md`，A 在 `8be518f` 修复，B 复审 Approve，合并 `bc7ff72`）；摘要见 4.6
 - [x] 终端/测试报告截图或导出文件：线上验收日志 `docs/evidence/online-flow2/acceptance-log.json` 与步骤截图已归档，本地复测结果记录于 `docs/reviews/pr-7-review-b.md`、`docs/reviews/pr-6-review-b.md` 与 `docs/evidence/phase4-test-matrix.md`
 - [x] B 个人报告与 ACU 表述本人核对定稿（`docs/individual/B-phase4-materials.md`、`docs/reports/personal-report-b.md`）
