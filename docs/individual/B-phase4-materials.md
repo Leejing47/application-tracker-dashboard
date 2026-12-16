@@ -3,15 +3,15 @@
 - 交付人：成员 B（`cyk666666-source`）
 - 日期：2026-12-16
 - 个人项目报告（完整版，30 分 5 节）：`docs/reports/personal-report-b.md`
-- 说明：本文件是供统合进 `docs/project-document.md` 第 6、7 章的第 4/5 章核对记录、AI 协作与 ADR 材料、个人反思、答辩要点与线上验收占位；文中标注“待本人核对”的内容需由 B 本人确认后再从工作稿转定稿。
+- 说明：本文件包含第 4/5 章核对记录、AI 协作与 ADR 材料、个人反思、答辩要点及线上流程二验收结果；文中标注“待本人核对”的内容需由 B 本人确认后再从工作稿转定稿。
 
 ## 1. 对项目文档第 4 章（B 主笔）的核对
 
 - 4.1 分工与文件所有权：与两人实际提交一致（A：`src/App.tsx`、`src/api/`、`src/domain/`；B：`src/components/ui/`、`src/features/applications/`、`src/styles/tokens.css`、测试与质量配置）。
-- 4.2 PR 演进：PR #1 合并 `4ed1d07`（修复 `e122e81`）、#2 合并 `6d140d4`（`f4c922c`）、#3 合并 `a546391`（`a48d90b`）、#4 合并 `84619f7`（`f99f903`）、#5 合并 `21802ad`（`d9e8285`）、#6 合并 `ef54413`（`fe0514a`、`ba862e0b`、`ea77f0c`）；PR #7 的合并哈希待合并后补。
+- 4.2 PR 演进：PR #1 合并 `4ed1d07`（修复 `e122e81`）、#2 合并 `6d140d4`（`f4c922c`）、#3 合并 `a546391`（`a48d90b`）、#4 合并 `84619f7`（`f99f903`）、#5 合并 `21802ad`（`d9e8285`）、#6 合并 `ef54413`（`fe0514a`、`ba862e0b`、`ea77f0c`）、#7 合并 `bc7ff726`、#8 合并 `9376f35`。
 - 4.5 交叉审查与缺陷闭环：PR #1 的 4 条意见（错误态设置页无法关闭失败开关、待投递 `appliedAt` 未清理、`DUPLICATE` 靠文案判断、排序下拉缺可访问名称）均由 A 在 `e122e81` 修复并经 B 复查；PR #6 的竞态 flaky 由 B 在 `ea77f0c` 后复测通过并 Approve，详见 `docs/reviews/pr-1-review-b.md`、`docs/reviews/pr-6-review-b.md`、`docs/reviews/pr-7-review-b.md`。
-- 4.6 AI 辅助代码审查：两次记录（PR #1、PR #6）已写入 B 的 PR #8；PR #7 文档合并时需保留，不要被只含占位的旧版本覆盖。PR #7 审查记录见 `docs/reviews/pr-7-review-b.md`。
-- 4.7 协同待办：截至 2026-12-16，PR #6 已合并；PR #7（部署配置与第 2/3/6/7/8 章）与 PR #8（B 证据与个人报告）均待审/待合并，二者修改了同一批文档文件（`docs/project-document.md`、`docs/evidence/phase4-test-matrix.md`），合并顺序需先约定，后合并方 rebase 解决冲突。
+- 4.6 AI 辅助代码审查：PR #1、PR #6 两次记录已合入 PR #8；PR #7 首轮 Request changes 后，A 修复重复标题、计时和文档冲突，rebase 后 B 复审通过并合并。PR #7 审查记录见 `docs/reviews/pr-7-review-b.md`。
+- 4.7 协同待办：PR #1–#8 已合并；PR #8 先合并到 `9376f35`，PR #7 随后 rebase 并合并到 `bc7ff726`。完整 PR/commit 演进见项目文档第 4.2 节。
 
 ## 2. 对项目文档第 5 章（测试证据）的核对
 
@@ -71,20 +71,16 @@
 - **可迁移方法**：任何异步交互都要检查“请求返回时用户已经做了什么”，编辑中的本地状态不能被后台刷新无条件覆盖，提交时读当前事件值而不是过期 state；AI 用于发散、清单与可疑点提示，用测试输出和源码证据收敛，并能说清“为什么拒绝另一个方案”。
 - **后续改进**：用 GitHub Actions 在统一 Node LTS 上自动跑规范检查、单测、E2E 与构建（PR #7 已配置）；补 Firefox/WebKit 与 axe 可访问性扫描；把证据链接、测试数字与 PR/commit 校验纳入提交清单。
 
-## 5. 线上流程二无痕验收记录（待部署后由 B 填写）
+## 5. 线上流程二无痕验收记录
 
-- 线上 URL：待 A 合并部署配置并启用 Pages 后填写
-- 部署 commit / Actions run 链接 / 触发时间 / 执行时间：待填
-- 浏览器：待填（建议 Chrome 无痕窗口）
-- 步骤与判定（全部通过才合格）：
-  1. 无痕窗口打开线上 URL，看板加载成功、无控制台阻塞错误；
-  2. 设置页开启“模拟接口失败”；
-  3. 打开一条投递记录，修改备注/下一步状态并提交，Mock API 失败，出现明确错误文案，输入/所选状态保留；
-  4. 跳转设置页关闭“模拟接口失败”，返回该记录，未提交输入/状态可恢复；
-  5. 重新提交成功，详情与看板列表、统计同步更新；
-  6. 刷新页面后结果仍持久化；
-  7. 恢复演示数据/清理临时操作，截图或录屏存档。
-- 结论：待验收后填写；验收证据追加到 `docs/evidence/phase4-test-matrix.md` 与项目文档第 8 章。
+- 线上 URL：<https://leejing47.github.io/application-tracker-dashboard/>
+- 部署 commit：`bc7ff726a6796743748d04b2d1b794a1bf966b96`
+- Actions run：[Build and deploy to GitHub Pages #49818048407](https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407)，结果 success
+- 浏览器/上下文：B 报告使用全新 Chromium browser context（无本地存储），视口 1280×900；具体浏览器版本和执行时间待原始 JSON 归档时补入。
+- 控制台错误 0，页面异常 0；7 条演示记录及 7 种状态统计均正确。
+- 步骤结果：开启模拟失败；编辑远山网络并提交后显示失败文案、保留备注并出现重试按钮；关闭失败开关；返回记录后草稿恢复；重新提交成功并提示“投递记录已更新”；状态更新为“面试”；返回看板后面试统计为 2；刷新后列表、统计和备注保留；恢复演示数据后回到 7 条记录，远山网络恢复为“已投递”，失败开关关闭。**全部通过**。
+- B 报告保存了 `docs/evidence/online-flow2/` 下 11 张截图（`01-board-loaded.png` 至 `11-restored-demo-board.png`）和 `acceptance-*.json`。这些文件当前尚未出现在 A 的工作区 checkout；请 B 推送/提交原始文件后再完成最终证据归档。
+- 结构化线上记录：`docs/evidence/phase4-online-acceptance.md`。
 
 ## 6. 答辩准备要点（B 侧，供演练）
 

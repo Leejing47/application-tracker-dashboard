@@ -3,12 +3,12 @@
 - 课程：Web 编程期末大作业（题目一）
 - 小组成员：成员 A（Leejing47）、成员 B（cyk666666-source）
 - Git 仓库：https://github.com/Leejing47/application-tracker-dashboard
-- 线上地址：部署工作流已准备；待合并后启用 GitHub Pages 并完成线上验收
+- 线上地址：https://leejing47.github.io/application-tracker-dashboard/
 - 文档状态：阶段四工作稿 v0.2（2026-12-16）
   - 本稿包含成员 B 主笔的第 1、4、5 章；
   - 第 2、3、8 章由成员 A 补充；
   - 第 6、7 章含个人材料，须由 A、B 分别提供自己的 ACU、ADR 和反思，再由 B 统合；
-  - 线上地址、线上验收、最新测试数字及 AI 审查记录需依据实际执行结果更新，提交版前清理未完成标记。
+  - 部署 commit 为 `bc7ff726a6796743748d04b2d1b794a1bf966b96`；线上验收结果见 `docs/evidence/phase4-online-acceptance.md`。B 报告的原始截图/JSON 待归档入仓。
 
 ## 第 1 章 项目概述与需求分析
 
@@ -143,7 +143,7 @@
 
 ### 3.3 GitHub Pages 部署
 
-`.github/workflows/deploy-pages.yml` 在 `main` 更新或手动触发时，以 `.nvmrc` 指定的 Node 版本安装锁定依赖，执行格式、Lint、类型、单元测试和生产构建，然后发布 `dist/` 到 GitHub Pages。Vite 仅在 Pages 构建时使用仓库子路径 `/application-tracker-dashboard/`；本地开发保留根路径。首次部署须在仓库 **Settings → Pages** 将 Source 设为 **GitHub Actions**。部署完成后需打开线上地址、刷新并完成两条业务流程的线上验收，记录实际 URL、时间、浏览器和结果；当前线上验收仍待执行。
+`.github/workflows/deploy-pages.yml` 在 `main` 更新或手动触发时，以 `.nvmrc` 指定的 Node 版本安装锁定依赖，执行格式、Lint、类型、单元测试、Chromium E2E 和生产构建，然后发布 `dist/` 到 GitHub Pages。Vite 仅在 Pages 构建时使用仓库子路径 `/application-tracker-dashboard/`；本地开发保留根路径。仓库 Pages 来源已设为 **GitHub Actions**。部署 commit `bc7ff726a6796743748d04b2d1b794a1bf966b96` 的 [Actions run #49818048407](https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407) 成功；A 的线上流程一和 B 的线上流程二均已通过，记录见 `docs/evidence/phase4-online-acceptance.md`。
 
 ## 第 4 章 工程协作与代码质量
 
@@ -168,6 +168,8 @@
 | #4 | 成员 B | `docs/phase1-archive-phase3-evidence` | 阶段一文档入仓、阶段三 B 侧证据与 ACU 初稿 | 成员 A 审查后合并 | 合并 `84619f7`（提交 `f99f903`） |
 | #5 | 成员 B | `docs/phase4-test-matrix-chapters` | 阶段四测试矩阵、项目文档第 1/4/5 章工作稿 | 成员 A 审查后合并 | 合并 `21802ad`（提交 `d9e8285`） |
 | #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 合并 `ef54413`（功能提交 `fe0514a`、日期归一化测试 `ba862e0b`、修复 `ea77f0c`） |
+| #7 | 成员 A | `feat/phase4-deployment-docs` | GitHub Pages 工作流、部署配置、项目文档第 2/3/6/7/8 章及阶段四交接 | B 首轮 Request changes；A 删除重复标题、保留 #8 文档证据并 rebase 到 `9376f35` 后复审通过 | 合并 `bc7ff72`（部署 run `49818048407` 成功） |
+| #8 | 成员 B | `docs/pr-6-review-b` | PR #1/#6 AI 审查记录、49 单测/11 E2E 最终证据、B 个人材料 | 成员 A 审查并 Approve | 合并 `9376f35` |
 
 ### 4.3 规范与质量工具链
 
@@ -230,7 +232,7 @@ npm run build
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四协同待办（截至 2026-12-16）：PR #4、#5、#6、#8 已合并；PR #6 的修复提交 `ea77f0c` 按 Node 22.22.2 复测通过并合入 `ef54413`。PR #8 补充了 B 对 PR #1/#6 的 AI 辅助审查记录、统一环境测试证据和 B 侧阶段四材料。部署配置由 PR #7 提交，待审查合入后由 A 启用 Pages、记录线上 URL 并完成流程一无痕验收；B 在 `docs/individual/B-phase4-materials.md` 核对个人材料并完成流程二线上验收；冻结后任何脚本或共享类型改动需通知双方复测。
+- 阶段四协同记录：PR #4–#8 已合并；PR #7 部署配置已上线。A 已完成线上流程一，B 已报告线上流程二通过；B 的原始线上截图/JSON 待归档入仓。部署和验收详情见 `docs/evidence/phase4-online-acceptance.md`。
 
 ## 第 5 章 测试与质量保障
 
@@ -246,7 +248,7 @@ npm run build
 - 环境：Windows（本地） / **Node v22.22.2**（`.nvmrc`，`package.json` 的 `engines` 为 `>=22.22.2 <23`） / npm 10.9.7；Vitest 5.1.2 + jsdom + Testing Library；Playwright 1.66.0 + Chromium 160.0.8195.19。说明：PR #6 审查首轮复现 flaky 时曾用 Node v26.13.0 / npm 11.20.0；统一版本后已执行 `npm ci` 重装依赖并重跑全部检查。
 - 执行命令：`npm test`（单测）、`npm run test:e2e`（E2E，自动启动 `http://127.0.0.1:4173`）、`npm run format:check`、`npm run lint`、`npm run typecheck`、`npm run build`。
 - 依赖安装：`npm ci` 安装依赖；E2E 首次运行前执行 `npx playwright install chromium`。
-- 计时与稳定性：PR #6 合并后（`main` @ `ef54413`）全量运行中，Vitest 49 个用例耗时 49.93s，Playwright 11 条耗时 15.0s（0 flaky）；`e2e/board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s）。脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
+- 计时与稳定性：PR #6 合并后（`main` @ `ef54413`）全量运行中，Vitest 49 个用例通过，Playwright 11 条通过（0 flaky）；`e2e/board-preferences.spec.ts --repeat-each=8` 16 passed。脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
 
 ### 5.3 单元测试覆盖摘要
 
@@ -296,7 +298,7 @@ npm run build
 
 ### 5.7 覆盖限制与改进计划
 
-- GitHub Actions 部署工作流已由 PR #7 添加，合并后会在发布前执行格式、Lint、类型、单元测试、Chromium E2E 与生产构建；首次远端工作流运行结果仍待确认。
+- GitHub Actions 部署工作流已由 PR #7 添加；部署 run #49818048407 成功，发布前格式、Lint、类型、单元测试、Chromium E2E 与生产构建均通过。
 - 浏览器脚本目前只跑 Chromium，后续可扩展到 Firefox/WebKit（需评估机器与时间成本）。
 - 尚未接入自动化无障碍扫描（如 axe），当前依靠语义角色与键盘交互用例覆盖关键可访问性。
 - 故障注入只覆盖 `MOCK_FAILURE`，未覆盖真实断网、慢请求和并发提交。
@@ -306,7 +308,7 @@ npm run build
 ### 5.8 待补测试与证据清单
 
 - [x] PR #6 修复竞态后复测合并，并在统一 Node 22.22.2 下重跑、更新测试矩阵（49 单测 / 11 E2E）
-- [ ] 阶段四部署后线上 URL 无痕验收记录（A 跑流程一，B 跑流程二）
+- [x] 阶段四部署后线上验收（A 流程一、B 流程二）；B 的原始截图/JSON 待归档入仓
 - [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）与 PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）；摘要见 4.6
 - [ ] 终端/测试报告截图或导出文件（如课程检查要求）
 - [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/individual/B-phase4-materials.md`）
@@ -331,7 +333,7 @@ npm run build
 
 ### 7.1 项目总结
 
-本项目从统一投递记录模型出发，将看板、岗位表单/详情和个人偏好/数据管理组织为相互关联的三个模块。Mock API 让前端可在无真实服务端的条件下演示校验、持久化、失败注入与恢复；自动化测试覆盖核心流程和关键边界。阶段三代码已合入 `main`，阶段四正在完成部署与最终验收。
+本项目从统一投递记录模型出发，将看板、岗位表单/详情和个人偏好/数据管理组织为相互关联的三个模块。Mock API 让前端可在无真实服务端的条件下演示校验、持久化、失败注入与恢复；自动化测试覆盖核心流程和关键边界。阶段四已部署到 GitHub Pages，A/B 线上流程均已通过；B 的原始线上证据仍待归档。
 
 ### 7.2 个人反思
 
