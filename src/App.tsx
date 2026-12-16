@@ -43,6 +43,7 @@ function App() {
   const [highlightDraft, setHighlightDraft] = useState(
     String(DEFAULT_PREFERENCES.highlightWithinDays),
   );
+  const isHighlightEditing = useRef(false);
   const refreshSequence = useRef(0);
 
   const refresh = useCallback(async (silent = false) => {
@@ -57,7 +58,9 @@ function App() {
       if (sequence !== refreshSequence.current) return;
       setApplications(rows);
       setPreferences(prefs);
-      setHighlightDraft(String(prefs.highlightWithinDays));
+      if (!isHighlightEditing.current) {
+        setHighlightDraft(String(prefs.highlightWithinDays));
+      }
     } catch (cause) {
       if (sequence === refreshSequence.current) {
         setError(cause instanceof MockApiError ? cause.message : '读取投递数据失败');
@@ -111,8 +114,11 @@ function App() {
     try {
       const updated = await mockApi.updatePreferences(patch);
       setPreferences(updated);
+      if ('highlightWithinDays' in patch) {
+        setHighlightDraft(String(updated.highlightWithinDays));
+      }
       setNotice('sortBy' in patch ? '默认排序已保存' : '偏好设置已保存');
-      await refresh(true);
+      if ('sortBy' in patch) await refresh(true);
     } catch (cause) {
       setError(cause instanceof MockApiError ? cause.message : '保存偏好失败');
     }
@@ -299,12 +305,18 @@ function App() {
               min={0}
               max={30}
               value={highlightDraft}
+              onFocus={() => {
+                isHighlightEditing.current = true;
+              }}
               onChange={(event) => {
                 setHighlightDraft(event.target.value);
               }}
-              onBlur={() => {
-                const value = Number(highlightDraft);
+              onBlur={(event) => {
+                isHighlightEditing.current = false;
+                const rawValue = event.currentTarget.value;
+                const value = Number(rawValue);
                 if (Number.isInteger(value) && value >= 0 && value <= 30) {
+                  setHighlightDraft(rawValue);
                   void updatePreferences({ highlightWithinDays: value });
                 } else {
                   setHighlightDraft(String(preferences.highlightWithinDays));

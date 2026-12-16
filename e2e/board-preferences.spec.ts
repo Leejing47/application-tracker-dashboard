@@ -20,8 +20,9 @@ test.describe('看板搜索与个人展示偏好', () => {
 
     await page.getByLabel('列表密度').selectOption('compact');
     await expect(page.getByRole('status').filter({ hasText: '偏好设置已保存' })).toBeVisible();
-    await page.getByLabel('待办高亮阈值（天）').fill('1');
-    await page.getByLabel('待办高亮阈值（天）').blur();
+    const highlightThreshold = page.getByLabel('待办高亮阈值（天）');
+    await highlightThreshold.fill('1');
+    await highlightThreshold.blur();
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -32,6 +33,21 @@ test.describe('看板搜索与个人展示偏好', () => {
         }),
       )
       .toBe(1);
+    await expect(highlightThreshold).toHaveValue('1');
+
+    await highlightThreshold.fill('2');
+    await highlightThreshold.blur();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const raw = window.localStorage.getItem('jobtrack.prefs.v1');
+          return raw
+            ? (JSON.parse(raw) as { highlightWithinDays: number }).highlightWithinDays
+            : -1;
+        }),
+      )
+      .toBe(2);
+    await expect(highlightThreshold).toHaveValue('2');
 
     await page.getByRole('link', { name: '投递看板' }).click();
     await expect(page.locator('.board-list')).toHaveClass(/board-list--compact/);
