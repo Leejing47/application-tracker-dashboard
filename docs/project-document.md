@@ -110,7 +110,7 @@
 | #3 | 成员 B | `feat/application-detail-flow` | 新增/编辑表单、详情页、状态流转、撤回说明、删除二次确认、19 个单测与 4 条 E2E | 成员 A 审查后合并 | 合并 `a546391`（功能提交 `a48d90b`） |
 | #4 | 成员 B | `docs/phase1-archive-phase3-evidence` | 阶段一文档入仓、阶段三 B 侧证据与 ACU 初稿 | 成员 A 审查后合并 | 合并 `84619f7`（提交 `f99f903`） |
 | #5 | 成员 B | `docs/phase4-test-matrix-chapters` | 阶段四测试矩阵、项目文档第 1/4/5 章工作稿 | 成员 A 审查后合并 | 合并 `21802ad`（提交 `d9e8285`） |
-| #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 已 Approve，待合并（head `ea77f0c`） |
+| #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 合并 `ef54413`（功能提交 `fe0514a`、日期归一化测试 `ba862e0b`、修复 `ea77f0c`） |
 
 ### 4.3 规范与质量工具链
 
@@ -165,7 +165,7 @@ npm run build
 
 - 审查对象：A 的 `feat/board-search-preferences`（`src/App.tsx` 搜索/偏好/刷新逻辑、`mockApi.ts` 日期归一化、`e2e/board-preferences.spec.ts`）。
 - AI 参与与判断：AI 辅助梳理 `refresh` → `updatePreferences` → 阈值输入框 `onBlur` 的数据流，定位竞态条件；本人实际执行全套检查与重复压测复现（`npm run test:e2e` 出现 `10 passed + 1 flaky`；`npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` 出现 `15 passed + 1 flaky`，均为 `Expected 1 / Received 3`），并核对失败快照与源码行号后才写入评审意见。
-- 采纳/拒绝：拒绝“依赖 Playwright retry 或调大超时把 flaky 当通过”的做法，要求从 `refresh` 覆盖编辑草稿与 `onBlur` 读取过期 state 的根因修复并补稳定性回归；起初在 PR #6 提交 `Request changes`（review `6365746191`）。A 随后在 `ea77f0c` 采纳全部修复方向并补充回归断言与 `.nvmrc`/`engines`（Node 22.22.2）；B 按 Node 22.22.2 复测通过（49 单测、11 E2E 全过、`board-preferences.spec.ts --repeat-each=8` 16 passed，0 flaky），重新提交 `Approve`（review `6368703807`），待合并后更新测试证据。
+- 采纳/拒绝：拒绝“依赖 Playwright retry 或调大超时把 flaky 当通过”的做法，要求从 `refresh` 覆盖编辑草稿与 `onBlur` 读取过期 state 的根因修复并补稳定性回归；起初在 PR #6 提交 `Request changes`（review `6365746191`）。A 随后在 `ea77f0c` 采纳全部修复方向并补充回归断言与 `.nvmrc`/`engines`（Node 22.22.2）；B 按 Node 22.22.2 复测通过（49 单测、11 E2E 全过、`board-preferences.spec.ts --repeat-each=8` 16 passed，0 flaky），重新提交 `Approve`（review `6368703807`）。PR #6 已合并 `ef54413`；B 随后在 `main`（`ef54413`）上按 Node 22.22.2 重跑全套并更新测试证据。
 
 ### 4.7 冲突预防与沟通机制
 
@@ -173,7 +173,7 @@ npm run build
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四协同待办（截至 2026-12-16）：PR #4、#5 已由 A 审查合并；PR #6（含 A 的日期归一化回归）B 初次审查提交 `Request changes`，A 在 `ea77f0c` 修复竞态并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过（10 文件 49 单测、11 条 E2E、压测 16 passed）并重新提交 `Approve`（review `6368703807`），待合并；合并后 B 按 Node 22.22.2 更新测试证据（`phase4-test-matrix.md`、`phase3-b.md` 环境与结果）；A 提供第 2、3、8 章素材、ACU/ADR、个人反思与个人报告以及线上 URL；部署前约定发布冻结时段并复测，B 负责线上流程二无痕验收；冻结后任何脚本或共享类型改动需通知对方复测。
+- 阶段四协同待办（截至 2026-12-16）：PR #4、#5、#6 均已合并到 `main`（最新 `ef54413`）；PR #6 由 B 审查提出 `Request changes`（E2E 竞态 flaky），A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 复测通过并重新 `Approve`（review `6368703807`）；合并后 B 已在 `main` 上按 Node 22.22.2 重跑全套并更新测试证据（`phase4-test-matrix.md`：10 文件 49 单测、11 条 E2E、压测 16 passed；`phase3-b.md` 补充统一环境与最终结果说明）。后续待办：A 提供第 2、3、8 章素材、ACU/ADR、个人反思与个人报告以及线上 URL；部署前约定发布冻结时段并复测，B 负责线上流程二无痕验收；冻结后任何脚本或共享类型改动需通知对方复测。
 
 ## 第 5 章 测试与质量保障
 
@@ -186,14 +186,14 @@ npm run build
 
 ### 5.2 测试环境与命令
 
-- 环境：Windows（本地） / Node v26.13.0 / npm 11.20.0；Vitest 5.1.2 + jsdom + Testing Library；Playwright 1.66.0 + Chromium 160.0.8195.19。
+- 环境：Windows（本地） / **Node v22.22.2**（`.nvmrc`，`package.json` 的 `engines` 为 `>=22.22.2 <23`） / npm 10.9.7；Vitest 5.1.2 + jsdom + Testing Library；Playwright 1.66.0 + Chromium 160.0.8195.19。说明：PR #6 审查首轮复现 flaky 时曾用 Node v26.13.0 / npm 11.20.0；统一版本后已执行 `npm ci` 重装依赖并重跑全部检查。
 - 执行命令：`npm test`（单测）、`npm run test:e2e`（E2E，自动启动 `http://127.0.0.1:4173`）、`npm run format:check`、`npm run lint`、`npm run typecheck`、`npm run build`。
-- 依赖安装：E2E 首次运行前执行 `npx playwright install chromium`。
-- 计时与稳定性：最近一次全量运行中，Vitest 46 个用例耗时 17.81s，Playwright 9 条耗时 12.1s；脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
+- 依赖安装：`npm ci` 安装依赖；E2E 首次运行前执行 `npx playwright install chromium`。
+- 计时与稳定性：PR #6 合并后（`main` @ `ef54413`）全量运行中，Vitest 49 个用例耗时 49.93s，Playwright 11 条耗时 15.0s（0 flaky）；`e2e/board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s）。脚本使用显式角色/文本定位与断言自动等待，无固定长 sleep。
 
 ### 5.3 单元测试覆盖摘要
 
-完整矩阵见 `docs/evidence/phase4-test-matrix.md`（逐条列出 46 个用例、验证点、结果与对应提交）。
+完整矩阵见 `docs/evidence/phase4-test-matrix.md`（逐条列出 49 个用例、验证点、结果与对应提交）。
 
 | 模块 | 测试文件 | 用例数 | 重点覆盖 | 结果 |
 | --- | --- | --- | --- | --- |
@@ -201,7 +201,8 @@ npm run build
 | 表单模型 | `applicationFormModel.test.ts` | 4 | 规范化、状态切换补日期与终态清空、草稿类型守卫、时间格式化容错 | 全部通过 |
 | 详情页 | `ApplicationDetail.test.tsx` | 8 | 合法下一状态与撤回说明、终态锁定、状态更新成功/失败重试、编辑、删除二次确认与失败重试、记录不存在 | 全部通过 |
 | 新增/编辑表单 | `ApplicationForm.test.tsx` | 7 | 字段校验与输入保留、状态切换与规范化提交、接口失败重试、草稿恢复与清除、重复记录拦截、编辑回填与自身不判重 | 全部通过 |
-| **合计** | **9 个测试文件** | **46** | 正常、边界、异常与恢复路径 | **全部通过** |
+| 数据层日期归一化 | `mockApi.test.ts` | 3 | 待投递记录创建/更新时忽略非法或未来 `appliedAt` 并归一化为空 | 全部通过 |
+| **合计** | **10 个测试文件** | **49** | 正常、边界、异常与恢复路径 | **全部通过** |
 
 ### 5.4 端到端测试覆盖摘要
 
@@ -211,18 +212,22 @@ npm run build
 | --- | --- | --- | --- |
 | `e2e/baseline.spec.ts` | 5 | 首屏演示数据与统计、偏好排序持久化、清空/恢复演示数据、模拟失败开关、移动端无横向滚动 | 全部通过 |
 | `e2e/applications.spec.ts` | 4 | 流程一新增校验/创建/状态更新/刷新持久化与统计同步；流程二失败保留输入 → 关闭失败 → 草稿恢复重试 → 状态流转 → 看板同步；终态锁定与删除二次确认；新增/详情移动端无横向滚动 | 全部通过 |
-| **合计** | **9** | 两条核心流程、持久化、错误注入与恢复、响应式 | **全部通过** |
+| `e2e/board-preferences.spec.ts` | 2 | 关键词与状态筛选（含空态切换）；列表密度与待办高亮阈值保存后在看板应用、刷新持久化与异步刷新竞态回归 | 全部通过 |
+| **合计** | **11** | 两条核心流程、看板筛选与偏好、持久化、错误注入与恢复、响应式 | **全部通过** |
 
 ### 5.5 最近一次验证结果
 
+最近一次全量验证：`main` @ `ef54413`（PR #6 合并后），Windows / Node v22.22.2（`.nvmrc`）/ npm 10.9.7。
+
 | 检查 | 命令 | 结果 | 证据位置 |
 | --- | --- | --- | --- |
-| 格式 | `npm run format:check` | 通过 | `docs/evidence/phase3-b.md` |
-| Lint | `npm run lint` | 通过（退出码 0） | `docs/evidence/phase3-b.md` |
-| 类型 | `npm run typecheck` | 通过 | `docs/evidence/phase3-b.md` |
-| 单测 | `npm test` | 9 文件 / 46 用例全部通过 | `docs/evidence/phase3-b.md`、`docs/evidence/phase4-test-matrix.md` |
-| E2E | `npm run test:e2e` | 9 用例全部通过（12.1s） | `docs/evidence/phase3-b.md`、`docs/evidence/phase4-test-matrix.md` |
-| 构建 | `npm run build` | 成功（vite build） | `docs/evidence/phase3-b.md` |
+| 格式 | `npm run format:check` | 通过 | `docs/evidence/phase4-test-matrix.md` |
+| Lint | `npm run lint` | 通过（退出码 0） | `docs/evidence/phase4-test-matrix.md` |
+| 类型 | `npm run typecheck` | 通过 | `docs/evidence/phase4-test-matrix.md` |
+| 单测 | `npm test` | 10 文件 / 49 用例全部通过（49.93s） | `docs/evidence/phase4-test-matrix.md` |
+| E2E | `npm run test:e2e` | 11 用例全部通过（15.0s，0 flaky） | `docs/evidence/phase4-test-matrix.md` |
+| E2E 压测 | `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` | 16 用例全部通过（20.0s） | `docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-6-review-b.md` |
+| 构建 | `npm run build` | 成功（`dist` css 16.50 kB / js 258.19 kB，gzip js 80.72 kB） | `docs/evidence/phase4-test-matrix.md` |
 
 ### 5.6 缺陷与回归记录摘要
 
@@ -230,6 +235,7 @@ npm run build
 - 测试脚本缺陷：阶段二首次运行 E2E 出现 `getByRole('status')` 严格模式冲突，改为按文案过滤后通过，并记录于 `docs/evidence/phase2-b-baseline.md`。
 - 类型冲突缺陷：阶段三 `applicationForm.ts` 与 `ApplicationForm.tsx` 在 Windows 大小写不敏感下冲突（TS1261/TS1149），重命名模型文件为 `applicationFormModel.ts` 后 typecheck/lint/单测通过。
 - 恢复路径设计：流程二“失败后需跳转关闭开关再重试”通过 `sessionStorage` 草稿解决，单测与 E2E 双覆盖。
+- 异步竞态缺陷：PR #6 审查时发现待办高亮阈值输入被偏好刷新覆盖，导致 E2E flaky（`Expected 1 / Received 3`，首轮 10 passed + 1 flaky、压测 15 passed + 1 flaky）；A 在 `ea77f0c` 修复（编辑草稿 ref 保护、`onBlur` 读 `currentTarget.value`、仅 `sortBy` 触发刷新）并补回归断言，B 在 Node 22.22.2 下复测 11 E2E 全过、压测 16 passed，PR #6 合并 `ef54413`。
 
 ### 5.7 覆盖限制与改进计划
 
@@ -237,13 +243,13 @@ npm run build
 - 浏览器脚本目前只跑 Chromium，后续可扩展到 Firefox/WebKit（需评估机器与时间成本）。
 - 尚未接入自动化无障碍扫描（如 axe），当前依靠语义角色与键盘交互用例覆盖关键可访问性。
 - 故障注入只覆盖 `MOCK_FAILURE`，未覆盖真实断网、慢请求和并发提交。
-- 成员 A 的日期归一化回归用例随 PR #6 提测（`src/api/mockApi.test.ts` 3 条）；PR #6 另含 `board-preferences` 2 条 E2E。当前 PR #6 存在 1 个待修竞态（`e2e/board-preferences.spec.ts:18` flaky），合入后需在统一 Node 版本下重跑全量并更新测试矩阵（预计 10 文件 49 单测、11 条 E2E）。
+- PR #6 的日期归一化回归（`src/api/mockApi.test.ts` 3 条）与看板偏好（`e2e/board-preferences.spec.ts` 2 条）已随 `ef54413` 合并；其竞态 flaky 修复与回归已在 Node 22.22.2 下复测，并补入矩阵 U-47~U-49、E-10~E-11。当前全量矩阵为 10 文件 49 单测、11 条 E2E。
 - 截图类证据（终端检查、Playwright 报告、线上无痕验收）需在阶段四部署后补齐。
 
 ### 5.8 待补测试与证据清单
 
-- [ ] PR #6 修复竞态后复测合并，并在统一 Node 版本下重跑、更新测试矩阵（49 单测 / 11 E2E）
+- [x] PR #6 修复竞态后复测合并，并在统一 Node 22.22.2 下重跑、更新测试矩阵（49 单测 / 11 E2E）
 - [ ] 阶段四部署后线上 URL 无痕验收记录（A 跑流程一，B 跑流程二）
-- [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`）与 PR #6（`docs/reviews/pr-6-review-b.md`，采纳结果待修复后回填）；摘要见 4.6
+- [x] 至少 2 次 AI 辅助代码审查记录：PR #1（`docs/reviews/pr-1-review-b.md`，A 在 `e122e81` 修复）与 PR #6（`docs/reviews/pr-6-review-b.md`，A 在 `ea77f0c` 修复，B 复测通过并 Approve，合并 `ef54413`）；摘要见 4.6
 - [ ] 终端/测试报告截图或导出文件（如课程检查要求）
 - [ ] B 个人报告与 ACU 表述本人核对定稿（`docs/reports/personal-report-b.md`、`docs/evidence/phase3-b.md` 第 2 节）

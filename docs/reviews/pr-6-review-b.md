@@ -5,7 +5,8 @@
 - 评审人：成员 B（`cyk666666-source`）
 - 日期：2026-12-16
 - 结论：初次评审 **Request changes（要求修改）**，存在 1 个阻断项（E2E 竞态 flaky）和 1 个非阻断提醒（Node 版本统一）；成员 A 在 `ea77f0c` 修复后经 B 复测通过，已重新提交 **Approve**（见第 7 节）
-- GitHub 评审记录：https://github.com/Leejing47/application-tracker-dashboard/pull/6#pullrequestreview-6365746191（review id `6365746191`，状态 `CHANGES_REQUESTED`）
+- GitHub 初次评审记录：https://github.com/Leejing47/application-tracker-dashboard/pull/6#pullrequestreview-6365746191（review id `6365746191`，状态 `CHANGES_REQUESTED`）
+- GitHub 复审记录：https://github.com/Leejing47/application-tracker-dashboard/pull/6#pullrequestreview-6368703807（review id `6368703807`，状态 `APPROVED`，关联提交 `ea77f0c`）
 - 审查方式：本地检出 `pull/6/head`（`review/pr-6` 分支）后执行全量质量命令与重复 E2E；同时使用 AI 编程助手（TraeCode）辅助阅读 diff、梳理 `App.tsx` 的数据流并定位竞态路径，所有命令输出、失败快照与结论均由本人核对确认。
 
 ## 1. 复测环境与结果
@@ -71,7 +72,7 @@ onBlur={() => {
 
 - 成员 B 本机为 Node v26.13.0 / npm 11.20.0，成员 A 使用 Node 22.16。
 - 约定：阶段四定稿前统一 Node 版本（建议 Node 22 LTS，并用 `.nvmrc` / `package.json engines` 固定），测试证据文档记录实际运行版本。
-- 本 PR 合并后，由成员 B 按统一版本重跑全套检查，并把 `docs/evidence/phase4-test-matrix.md`、`docs/evidence/phase3-b.md`、`docs/project-document.md` 更新为 49 单测 / 11 E2E 的结果。
+- PR #6 已合并 `ef54413`；成员 B 已按统一 Node 22.22.2 在 `main` 上重跑全套检查，并把 `docs/evidence/phase4-test-matrix.md`、`docs/evidence/phase3-b.md`、`docs/project-document.md` 更新为 49 单测 / 11 E2E 的结果。
 
 ## 4. 已确认无问题的部分
 
@@ -85,8 +86,8 @@ onBlur={() => {
 - [x] 成员 A 按上述建议修复竞态并推送新提交：`ea77f0c`（`fix: prevent highlight preference draft race`）
 - [x] 成员 B 拉取新提交，按统一 Node 版本完成全套检查与重复压测（结果见第 7 节）
 - [x] 确认不再 flaky 后在 GitHub 重新提交 `Approve`（review id `6368703807`）
-- [ ] PR #6 由仓库维护者按保护规则合并（待合并）
-- [ ] 合并后按统一 Node 版本（Node 22.22.2）重跑全套并更新测试证据文档（49 单测 / 11 E2E）
+- [x] PR #6 由仓库维护者按保护规则合并：合并提交 `ef54413`
+- [x] 合并后按统一 Node 版本（Node 22.22.2）在 `main` 上重跑全套并更新测试证据文档（10 文件 49 单测 / 11 E2E / 压测 16 passed）
 
 ## 6. 阶段四 4.6 节记录摘要（AI 辅助代码审查与采纳/拒绝）
 
@@ -112,4 +113,4 @@ onBlur={() => {
 | E2E 全量 | `npm run test:e2e` | **11 passed**（0 failed / 0 flaky，18.2s） |
 | E2E 压测 | `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` | **16 passed**（20.7s，未再出现 `Expected 1 / Received 3`） |
 
-结论：阻断项已消除，非阻断项（Node 版本与 `engines`）已统一；B 于 2026-12-16 在 PR #6 提交 `Approve`（review id `6368703807`，关联提交 `ea77f0c`），PR 等待合并后由 B 更新阶段四测试证据文档。
+结论：阻断项已消除，非阻断项（Node 版本与 `engines`）已统一；B 于 2026-12-16 在 PR #6 提交 `Approve`（review id `6368703807`，关联提交 `ea77f0c`），PR #6 已合并 `ef54413`。合并后 B 在 `main`（`ef54413`）按同一环境重跑结果一致：`npm test` 10 文件 49 条通过（49.93s）、`npm run test:e2e` 11 passed（15.0s，0 flaky）、`board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s）、`build` 成功（css 16.50 kB / js 258.19 kB）；测试证据文档已同步更新。

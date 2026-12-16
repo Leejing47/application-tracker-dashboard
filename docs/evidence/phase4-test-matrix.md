@@ -1,14 +1,16 @@
 # 阶段四测试矩阵（单元测试与端到端脚本）
 
-- 汇总日期：2026-12-15
-- 覆盖代码版本：`main`（`a546391`），对应阶段三 PR #3 合入后状态；阶段二基线来自 `6d140d4`
-- 环境：Windows / Node v26.13.0 / npm 11.20.0 / Vitest 5.1.2 + jsdom + Testing Library / Playwright 1.66.0 + Chromium 160.0.8195.19
-- 最近一次全量执行：
-  - `npm test`：9 个文件、46 个用例全部通过（耗时 17.81s，本机含 jsdom 环境启动）
-  - `npm run test:e2e`：9 个用例全部通过（耗时 12.1s；`webServer` 自动启动 `http://127.0.0.1:4173`）
+- 汇总日期：2026-12-16（PR #6 合并后更新）
+- 覆盖代码版本：`main`（`ef54413`，PR #6 合并后状态）；阶段二基线来自 `6d140d4`，阶段三来自 `a546391`
+- 环境：Windows / **Node v22.22.2**（按 `.nvmrc`）/ npm 10.9.7 / Vitest 5.1.2 + jsdom + Testing Library / Playwright 1.66.0 + Chromium 160.0.8195.19
+- 说明：审查 PR #6 首轮复现 flaky 时本机使用 Node v26.13.0 / npm 11.20.0（`10 passed + 1 flaky`）；成员 A 在 `ea77f0c` 修复并加入 `.nvmrc` 与 `engines`（`>=22.22.2 <23`）后，以下结果均在 **Node v22.22.2 / npm 10.9.7** 下执行 `npm ci` 重装依赖后重新运行。
+- 最近一次全量执行（2026-12-16，`main` @ `ef54413`）：
+  - `npm test`：10 个文件、49 个用例全部通过（耗时 49.93s，本机含 jsdom 环境启动）
+  - `npm run test:e2e`：11 个用例全部通过（15.0s，0 failed / 0 flaky；`webServer` 自动启动 `http://127.0.0.1:4173`）
+  - `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line`：16 passed（20.0s）
   - `npm run format:check`、`npm run lint`、`npm run typecheck`：退出码 0
-  - `npm run build`：成功（`dist/assets/index-Cza2Hptr.js` 256.34 kB，gzip 80.09 kB）
-- 说明：阶段二 27 个单测来自提交 `f4c922c`（PR #2，合并 `6d140d4`）；阶段三新增 19 个单测来自提交 `a48d90b`（PR #3，合并 `a546391`）。E2E 基线 5 条来自 `f4c922c`，新增 4 条来自 `a48d90b`。
+  - `npm run build`：成功（`dist/assets/index-Dgk54Eu3.js` 258.19 kB，gzip 80.72 kB；`index-DSzacZsx.css` 16.50 kB）
+- 说明：阶段二 27 个单测来自提交 `f4c922c`（PR #2，合并 `6d140d4`）；阶段三新增 19 个单测来自提交 `a48d90b`（PR #3，合并 `a546391`）；PR #6 新增 3 个日期归一化单测来自 `ba862e0b`（合并 `ef54413`）。E2E 基线 5 条来自 `f4c922c`，阶段三 4 条来自 `a48d90b`，PR #6 新增 2 条来自 `fe0514a`（其中阈值输入框回归断言在 `ea77f0c` 加固）。
 
 ## 1. 单元测试矩阵（Vitest + Testing Library）
 
@@ -60,6 +62,9 @@
 | U-44 | `ApplicationForm.test.tsx` | 非终态记录公司+岗位重复时阻止提交 | 异常/重复校验 | 重复提示，阻止提交 | 通过 | `a48d90b` |
 | U-45 | `ApplicationForm.test.tsx` | 编辑模式回填原记录、锁定状态，并为终态禁用下一步日期 | 正常/边界 | 原值回填；编辑状态只读；终态禁用下一步日期 | 通过 | `a48d90b` |
 | U-46 | `ApplicationForm.test.tsx` | 编辑自身记录不判定重复，并提交完整字段 | 边界/正常 | 排除自身；完整字段提交 | 通过 | `a48d90b` |
+| U-47 | `mockApi.test.ts` | 创建时忽略非法或未来的 `appliedAt`：`not-a-date` | 异常/边界 | 待投递创建传入非法日期时归一化为空字符串，并写入 `localStorage` | 通过 | `ba862e0b` |
+| U-48 | `mockApi.test.ts` | 创建时忽略非法或未来的 `appliedAt`：`2099-12-31` | 异常/边界 | 待投递创建传入未来日期时归一化为空字符串，并写入 `localStorage` | 通过 | `ba862e0b` |
+| U-49 | `mockApi.test.ts` | 更新待投递记录时也清空传入的非法 `appliedAt` | 异常/边界 | 更新待投递记录传入非法日期时清空并持久化 | 通过 | `ba862e0b` |
 
 ### 1.1 用例分布检查
 
@@ -69,7 +74,8 @@
 | 表单模型纯函数 | 1 | 4 | 规范化、状态切换、类型守卫、时间格式 |
 | 模块二详情 | 1 | 8 | 状态流转、编辑、删除确认、异常与空状态 |
 | 模块二表单 | 1 | 7 | 校验、提交、失败重试、草稿、重复与编辑 |
-| **合计** | **9** | **46** | 正常路径与边界/异常均有覆盖 |
+| 数据层日期归一化（PR #6） | 1 | 3 | 待投递记录创建/更新时非法或未来 `appliedAt` 归一化 |
+| **合计** | **10** | **49** | 正常路径与边界/异常均有覆盖 |
 
 ## 2. 自动化脚本矩阵（Playwright，Chromium）
 
@@ -84,6 +90,8 @@
 | E-07 | `e2e/applications.spec.ts` → `/#/settings` → 详情 → 设置 → 看板 | 开启模拟接口失败 → 打开“远山网络”详情 → 编辑备注保存失败 → 跳设置关闭开关 → 返回详情重新编辑并保存 → 改状态为面试 → 回看板 | 保存失败提示“模拟接口失败，请检查网络后重试”，备注输入保留，出现“重试保存”；关闭开关后返回编辑，备注草稿仍在；保存成功提示并显示新备注；状态更新为面试、徽标更新；看板列表同步为面试、面试统计由 1 变 2 | 接口失败注入 → 关闭失败开关 → 草稿恢复重试成功 | 通过 | `a48d90b` |
 | E-08 | `e2e/applications.spec.ts` → `/` → 详情 | 打开 Offer 终态记录“木棉软件” → 点“删除记录”后取消 → 再次删除并确认 | 显示“终态记录已锁定”，无“下一状态”选择框；取消后弹窗关闭且详情仍在；确认后提示“投递记录已删除”、跳回看板、列表从 7 条变 6 条、“木棉软件”消失、Offer 统计变 0 | 二次确认取消/确认；终态锁定 | 通过 | `a48d90b` |
 | E-09 | `e2e/applications.spec.ts` → `/#/applications/new`、`/#/applications/demo-4`（390×844） | 打开新增页与演示记录详情页 | 两个页面标题可见；`scrollWidth <= clientWidth + 1`，无横向滚动 | 移动端响应式 | 通过 | `a48d90b` |
+| E-10 | `e2e/board-preferences.spec.ts` → `/` | 搜索框输入 `青禾` → 状态筛选切到“面试” → 再切到“笔试” | 搜索后列表剩 1 条并显示“青禾数据 · 软件工程实习生”；“面试”筛选显示空态“没有匹配的投递记录”；“笔试”筛选剩 1 条 | 无 | 通过 | `fe0514a` |
+| E-11 | `e2e/board-preferences.spec.ts` → `/#/settings` → `/#/board` | 列表密度选“紧凑”并等待保存提示；待办高亮阈值填 `1` 并失焦；返回看板查看；刷新页面 | 保存后 `localStorage` 的 `highlightWithinDays=1`；看板列表带 `board-list--compact`，`远山网络` 带 `board-list__item--upcoming`；刷新后仍为紧凑 | 偏好保存与异步刷新竞态回归（已验证不覆盖编辑中阈值） | 通过 | `fe0514a`、`ea77f0c` |
 
 ### 2.1 端到端覆盖的业务流程核对
 
@@ -91,6 +99,7 @@
 | --- | --- | --- |
 | 流程一：进入看板 → 新增投递 → 列表/统计同步 → 更新状态 → 刷新持久化 | E-06，辅以 E-01/E-02 基线 | 从真实点击、输入、路由跳转到 `localStorage` 持久化与刷新回归全链路覆盖 |
 | 流程二：打开详情 → 修改信息/状态 → 触发接口失败 → 显示错误保留输入 → 恢复重试成功 → 返回列表核对同步 | E-07，辅以 E-08 终态/删除 | 通过设置页故障开关注入 `MOCK_FAILURE`，关闭开关后重试成功并核对列表与统计 |
+| 看板搜索筛选与偏好应用（PR #6） | E-10、E-11 | 关键词与状态筛选、列表密度与待办高亮阈值保存后在看板生效，并验证刷新持久化与竞态回归 |
 
 ## 3. 失败与修复回归记录
 
@@ -102,6 +111,7 @@
 | 清空数据后页面同时存在操作反馈与加载中两个 `status` 角色，`getByRole('status')` 严格模式冲突 | 阶段二首次运行 E2E 失败 | 脚本改为按文案过滤后断言可见 | 阶段二基线 5 条与阶段三 9 条 E2E 通过 |
 | `applicationForm.ts` 与 `ApplicationForm.tsx` 在 Windows 大小写不敏感下冲突（TS1261/TS1149） | 阶段三 `npm run typecheck` 失败 | 模型文件重命名为 `applicationFormModel.ts` 并更新导入 | `typecheck`、`lint` 通过；`src/features/applications` 19 个单测通过 |
 | 失败后需跳转设置关闭开关再重试，组件卸载会丢失输入 | 流程二设计评审/实现时识别 | 用 `sessionStorage` 按表单实例保存草稿，成功或取消时清除 | 单测 U-42/U-43 与 E-07 通过 |
+| 待办高亮阈值输入被异步偏好刷新覆盖，导致 E2E flaky（`Expected 1 / Received 3`） | B 审查 PR #6：首轮 `10 passed + 1 flaky`；`--repeat-each=8` 出现 `15 passed + 1 flaky`；失败快照显示输入框与 `localStorage` 均为 3 | A 在 `ea77f0c` 用 `isHighlightEditing` ref 避免 `refresh` 覆盖编辑草稿、`onBlur` 读取 `event.currentTarget.value`、仅 `sortBy` 变更触发 `refresh(true)`，并补阈值值断言与连续修改 1→2 回归 | B 在 Node 22.22.2 下复测 E2E 11 passed（0 flaky）、`board-preferences` 压测 16 passed；见 `docs/reviews/pr-6-review-b.md` |
 
 ## 4. 覆盖限制与后续改进
 
@@ -109,5 +119,5 @@
 - E2E 目前只跑 Chromium，未覆盖 Firefox/WebKit。
 - 未做 axe 等自动化无障碍扫描，仅通过语义角色与键盘交互单测覆盖核心可访问性。
 - `MOCK_FAILURE` 只能通过设置页开关注入，未模拟真实网络中断、慢请求超时等场景。
-- 成员 A 的 `feat/application-date-regression` 分支 PR 尚未提交；合入后需要补充其日期边界用例并重跑本矩阵。
+- 成员 A 的日期归一化与看板搜索/偏好改动已在 PR #6（合并 `ef54413`）合入，对应回归 U-47~U-49、E-10~E-11 已并入本矩阵；PR #1/#2/#3/#4/#5/#6 全部合并后的状态即 `main` @ `ef54413`。
 - 页面快照/截图证据与部署后线上验收需在阶段四补档。

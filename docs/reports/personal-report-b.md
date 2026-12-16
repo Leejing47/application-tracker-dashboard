@@ -76,7 +76,7 @@
 
 ### 2.3 独立判断与拒绝
 
-- 在 PR #6 审查中，面对“E2E 重试后能过、PR 页面也能合并”的情况，我拒绝把“重试通过”当作通过：本机全量运行出现 `10 passed + 1 flaky`，压测 `--repeat-each=8` 再次出现 `15 passed + 1 flaky`，因此给 A 留了 `Request changes`，并要求从状态同步根因修复、补稳定性回归，而不是调大超时或依赖重试掩盖问题。
+- 在 PR #6 审查中，面对“E2E 重试后能过、PR 页面也能合并”的情况，我拒绝把“重试通过”当作通过：本机全量运行出现 `10 passed + 1 flaky`，压测 `--repeat-each=8` 再次出现 `15 passed + 1 flaky`，因此给 A 留了 `Request changes`，并要求从状态同步根因修复、补稳定性回归，而不是调大超时或依赖重试掩盖问题。A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，我复测通过（E2E 11 passed、压测 16 passed）并重新 Approve，PR #6 已合并 `ef54413`。
 - 审查 PR #1 时，我没有只看“检查通过”，而是沿 `refresh()` 失败分支追到设置页渲染条件，指出“开启模拟接口失败后无法关闭会卡死流程二演示”的高优先级问题；A 采纳并在 `e122e81` 修复，我复查后合并。
 - 在工程配置上，坚持“测试断言用户可见行为、不 mock 被测业务逻辑”和“状态持久化键带版本号、空列表不自动回填演示数据”的边界，避免测试热闹但流程实际不可用。
 
@@ -98,7 +98,7 @@
 
 - 统一命令：`npm run format:check`、`npm run lint`、`npm run typecheck`、`npm test`、`npm run test:e2e`、`npm run build`。
 - 阶段三 B 侧记录：格式、Lint、类型检查均通过；46 条单测通过；9 条 E2E 通过；`build` 成功。见 `docs/evidence/phase3-b.md`。
-- PR #6 审查时在本机重新执行：`format:check`/`lint`/`typecheck` 通过，`npm test` 10 文件 49 条通过，`build` 成功（`dist/assets/index-*.css 16.50 kB / index-*.js 258.04 kB`），E2E 10 passed + 1 flaky（已拦截，待 A 修复后按统一 Node 版本重跑并更新证据）。
+- PR #6 审查首轮复现问题后，A 在 `ea77f0c` 修复并加入 `.nvmrc`；合并后我在 `main`（`ef54413`）上按统一环境 Windows / Node v22.22.2 / npm 10.9.7 执行 `npm ci` 并重跑全套：`format:check`/`lint`/`typecheck` 通过，`npm test` 10 文件 49 条通过，`npm run test:e2e` 11 条全部通过（0 flaky，15.0s），`board-preferences.spec.ts --repeat-each=8` 16 passed（20.0s），`build` 成功（`dist` css 16.50 kB / js 258.19 kB，gzip js 80.72 kB）。审查首轮用 Node v26.13.0 复现的 `Expected 1 / Received 3` 在统一版本复测中未再出现。
 
 ### 3.3 参与的缺陷发现与修复闭环
 
@@ -110,7 +110,7 @@
 | 设置页下拉缺少可访问名称 | PR #1 审查建议 | A 在 `e122e81` 补标签关联；阶段三改用公共 `SelectField` |
 | Windows 下大小写冲突导致 TS1261/TS1149 | 本地类型检查报错 | 将表单模型文件改名为 `applicationFormModel.ts`，类型检查通过 |
 | 多个 `role="status"` 触发 Playwright 严格模式冲突 | E2E 报错 | 测试按文案过滤状态节点，保留真实断言 |
-| PR #6 待办高亮阈值竞态导致 E2E flaky（`Expected 1 / Received 3`） | B 审查时全量运行 + `--repeat-each=8` 复现，结合 `App.tsx:60/110-119/296-314` 定位根因 | 已在 PR #6 留 `Request changes` 与修复建议；待 A 推新提交后 B 复测并回填审查记录 |
+| PR #6 待办高亮阈值竞态导致 E2E flaky（`Expected 1 / Received 3`） | B 审查时全量运行 + `--repeat-each=8` 复现，结合 `App.tsx:60/110-119/296-314` 定位根因 | 在 PR #6 留 `Request changes` 与修复建议；A 在 `ea77f0c` 修复后 B 按 Node 22.22.2 复测通过（11 E2E 0 flaky、压测 16 passed）并重新 Approve，PR #6 合并 `ef54413` |
 
 测试矩阵（对象、正常/边界用例、断言、结果、commit）见 `docs/evidence/phase4-test-matrix.md`；覆盖限制（如未覆盖真实网络/多浏览器）也在其中如实列出。
 
