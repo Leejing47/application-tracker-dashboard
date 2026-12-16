@@ -5,6 +5,7 @@
 - 评审人：成员 B（`cyk666666-source`）
 - 日期：2026-12-16
 - 结论：初次评审 **Request changes（要求修改）**。部署配置与代码本身未发现功能问题，阻断项集中在文档：`docs/project-document.md` 第 4 章标题重复；PR #7 与 PR #8 同时修改 `docs/project-document.md`、`docs/evidence/phase4-test-matrix.md`，需约定合并顺序并在 rebase 时保留 B 已核对的 4.6 与测试证据；文档中的测试计时有与 B 实测不一致的数字。
+- GitHub 评审：`CHANGES_REQUESTED`，review id `6370471459`（<https://github.com/Leejing47/application-tracker-dashboard/pull/7#pullrequestreview-6370471459>），提交于提交 `6c13c78` 所在 PR #8 分支的评审记录之后。
 - 审查方式：成员 B 本地检出 PR #7 head（`be00e13`，未修改 A 分支）后按统一环境执行全套质量命令、分别验证本地与 GitHub Pages 两种构建产物；使用 AI 编程助手（TraeCode）辅助阅读 workflow、`vite.config.ts` 与文档 diff，以下命令结果与文件行号均由本人实际执行核对。
 
 ## 1. 复测环境与结果

@@ -62,7 +62,7 @@
 ### 3.3 第 6 章需保留的审查与拒绝记录（详见 4.6 与审查文档）
 
 - PR #6 审查中拒绝“依赖 retry / 调大超时把 flaky 当通过”，以 `Request changes`（review `6365746191`）要求从竞态根因修复；A 在 `ea77f0c` 修复后 B 复测通过并 `Approve`（review `6368703807`），PR 合并 `ef54413`。
-- PR #7 审查中 B 核实部署配置可用，但以 `Request changes` 要求修复重复标题并协调两份文档 PR 的冲突与不一致的测试计时，详见 `docs/reviews/pr-7-review-b.md`。
+- PR #7 审查中 B 核实部署配置可用，但以 `Request changes`（review `6370471459`）要求修复重复标题并协调两份文档 PR 的冲突与不一致的测试计时，详见 `docs/reviews/pr-7-review-b.md`。
 
 ## 4. 第 7 章材料：B 的个人反思（可并入 7.2）
 
