@@ -4,9 +4,9 @@
 - 分支：`feat/application-detail-flow`（PR #3）
 - 功能提交：`a48d90b` `feat: add application create/edit form, detail flow and state transitions`
 - 合并提交：`a546391`（Merge pull request #3）
-- 环境：Windows / Node v26.13.0 / npm 11.20.0 / Playwright 1.66.0
+- 环境：阶段三执行时为 Windows / Node v26.13.0 / npm 11.20.0 / Playwright 1.66.0；阶段四 PR #6 合并后已按统一环境 **Node v22.22.2 / npm 10.9.7**（`.nvmrc`、`engines >=22.22.2 <23`）重跑验证，最终结果见 `docs/evidence/phase4-test-matrix.md`
 - 范围：岗位新增/编辑表单、投递详情、状态流转、撤回说明、删除二次确认、看板与统计同步、Vitest 单测与 Playwright E2E
-- 说明：以下为本地实际执行结果，对应 `a48d90b` 的同一份代码状态；`feat/application-detail-flow` 已合入 `main`。
+- 说明：以下为阶段三本地实际执行结果，对应 `a48d90b` 的同一份代码状态；`feat/application-detail-flow` 已合入 `main`（PR #3 合并 `a546391`）。阶段四 PR #6 合并后（`main` @ `ef54413`），在统一 Node v22.22.2 下全量结果为 10 文件 49 单测、11 条 E2E 全部通过。
 
 ## 1. 已归档事实
 
@@ -137,9 +137,9 @@ dist/assets/index-Cza2Hptr.js 256.34 kB │ gzip: 80.09 kB
 
 - [ ] 本项目检查的终端原始截图或日志（若课程要求图片证据）：`format:check`、`lint`、`typecheck`、`test`、`build`、`test:e2e`
 - [ ] Playwright 运行报告/截图（`test-results/` 等默认不入库，需要时截图或导出）
-- [ ] AI 辅助代码审查记录至少 2 次：写清采纳/拒绝了什么及理由，并对应 commit
-- [ ] 审查成员 A 的阶段三 PR 记录：等 `feat/application-date-regression` 开 PR 后，至少提 1 条可复现实质意见并保存评论链接/截图及修复复查结果
-- [ ] ACU 记录本人核对并定稿，全组精选 3—5 条时优先纳入
+- [x] AI 辅助代码审查记录至少 2 次：PR #1 见 `docs/reviews/pr-1-review-b.md`（A 在 `e122e81` 修复）；PR #6 见 `docs/reviews/pr-6-review-b.md`（A 在 `ea77f0c` 修复，B 按 Node 22.22.2 复测通过并重新 Approve，review `6368703807`）；摘要见 `docs/project-document.md` 4.6
+- [x] 审查成员 A 的 PR #6：因竞态导致 E2E flaky 提交 1 条可复现实质意见并要求修改；A 修复提交 `ea77f0c` 已通过 B 复测（49 单测、11 E2E 0 flaky、重复压测 16 passed），PR #6 已合并 `ef54413`
+- [ ] ACU 记录本人核对并定稿（`docs/evidence/phase3-b.md` 第 2 节与 `docs/reports/personal-report-b.md` 2.2 节表述一致），全组精选 3—5 条时优先纳入
 - [ ] 阶段四：线上 URL 无痕验证截图、项目文档、个人报告与答辩材料
 
 ## 4. 关联链接
