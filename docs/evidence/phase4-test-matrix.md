@@ -115,9 +115,19 @@
 
 ## 4. 覆盖限制与后续改进
 
-- 尚未接入 CI（GitHub Actions），规范检查与测试依赖本地执行并人工留档。
+- 已接入 GitHub Actions（`.github/workflows/deploy-pages.yml`，PR #7 合入 `bc7ff72`）：`main` 更新或手动触发时执行格式、Lint、类型、单测、Chromium E2E、Pages 构建并发布；2026-12-16 首次远端运行 run `49818048407` build 与 deploy 均 `success`。
 - E2E 目前只跑 Chromium，未覆盖 Firefox/WebKit。
 - 未做 axe 等自动化无障碍扫描，仅通过语义角色与键盘交互单测覆盖核心可访问性。
 - `MOCK_FAILURE` 只能通过设置页开关注入，未模拟真实网络中断、慢请求超时等场景。
-- 成员 A 的日期归一化与看板搜索/偏好改动已在 PR #6（合并 `ef54413`）合入，对应回归 U-47~U-49、E-10~E-11 已并入本矩阵；代码测试基线为 `main` @ `ef54413`，文档更新 PR #8 合并后当前 `main` 为 `9376f35`。
-- 页面快照/截图证据与部署后线上验收需在阶段四补档。
+- 成员 A 的日期归一化与看板搜索/偏好改动已在 PR #6（合并 `ef54413`）合入，对应回归 U-47~U-49、E-10~E-11 已并入本矩阵；PR #7 合并 `bc7ff72` 后当前 `main` 为 `bc7ff72`（代码与 `8be518f`/`ef54413` 一致，PR #7 复审复测 49 单测 58.55s、11 E2E 14.7s 0 flaky）。
+- 页面快照/截图证据与部署后线上验收已归档：`docs/evidence/online-flow2/`（见第 5 节），PR #7 复审与部署记录见 `docs/reviews/pr-7-review-b.md`、`docs/phase4-deployment-and-handoff.md`。
+
+## 5. 线上部署与无痕验收证据
+
+- 线上地址：<https://leejing47.github.io/application-tracker-dashboard/>（HTTP 200）
+- 部署 commit：`bc7ff726a6796743748d04b2d1b794a1bf966b96`（`bc7ff72`，PR #7 合并于 2026-12-16T14:19:21Z）
+- Actions run：[49818048407](https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407)（2026-12-16T14:19:23Z–14:21:18Z，build 与 deploy 均 `success`；deployment id `8602464694`）
+- 验收环境：Playwright 1.66.0 + Chromium 160.0.8195.19，全新 browser context（无本地存储，等价无痕窗口），1280×900 视口，2026-12-16
+- 流程二无痕验收（B，9 步全部通过，控制台错误 0、页面异常 0）：打开看板 → 开启模拟失败 → 编辑远山网络备注提交失败且输入保留/出现重试按钮 → 关闭模拟失败 → 返回草稿恢复并重试成功 → 状态更新为面试 → 看板列表与统计同步（面试 2）→ 刷新持久化 → 恢复演示数据还原 7 条并关闭失败开关
+- 补充流程一线上核验（B，8 步全部通过，控制台错误 0、页面异常 0）：新增校验保留公司名 → 补全创建成功进入详情 → 看板待投递统计 2 → 更新为已投递 → 看板已投递统计 2 → 刷新后记录与备注保留 → 恢复演示数据清除临时记录
+- 证据文件：`docs/evidence/online-flow2/01`–`11`（流程二截图）、`12`–`19`（流程一补充截图）、`acceptance-log.json`、`flow1-log.json`；汇总见 `docs/individual/B-phase4-materials.md` 第 5 节与 `docs/phase4-deployment-and-handoff.md`。

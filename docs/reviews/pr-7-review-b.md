@@ -1,12 +1,13 @@
 # PR #7 评审记录（成员 B -> 成员 A）
 
-- 评审对象：`feat/phase4-deployment-docs` → `main`（PR #7：GitHub Pages 部署流水线、部署交接文档、ADR-005、项目文档第 2/3/6/7/8 章草稿、成员 A 个人报告）
-- 提交范围：`be00e13`（`docs: prepare phase four deployment and handoff`，head）
+- 评审对象：`feat/phase4-deployment-docs` → `main`（PR #7：GitHub Pages 部署流水线、部署交接文档、ADR-005、项目文档第 2/3/6/7/8 章、成员 A 个人报告）
+- 提交范围：初审 `be00e13`；修复后 head `8be518fa2d88754d85b66a3994ed273d6bae3a46`（`60c541f docs: prepare phase four deployment and handoff`、`8be518f docs: align phase four matrix after PR 8`，rebase 到 `9376f35`）；合并提交 `bc7ff72`
 - 评审人：成员 B（`cyk666666-source`）
 - 日期：2026-12-16
-- 结论：初次评审 **Request changes（要求修改）**。部署配置与代码本身未发现功能问题，阻断项集中在文档：`docs/project-document.md` 第 4 章标题重复；PR #7 与 PR #8 同时修改 `docs/project-document.md`、`docs/evidence/phase4-test-matrix.md`，需约定合并顺序并在 rebase 时保留 B 已核对的 4.6 与测试证据；文档中的测试计时有与 B 实测不一致的数字。
-- GitHub 评审：`CHANGES_REQUESTED`，review id `6370471459`（<https://github.com/Leejing47/application-tracker-dashboard/pull/7#pullrequestreview-6370471459>），提交于提交 `6c13c78` 所在 PR #8 分支的评审记录之后。
-- 审查方式：成员 B 本地检出 PR #7 head（`be00e13`，未修改 A 分支）后按统一环境执行全套质量命令、分别验证本地与 GitHub Pages 两种构建产物；使用 AI 编程助手（TraeCode）辅助阅读 workflow、`vite.config.ts` 与文档 diff，以下命令结果与文件行号均由本人实际执行核对。
+- 结论：初审 **Request changes（要求修改）** → A 在 `8be518f` 修复后 B 复审 **Approve（通过）** → PR #7 合并 `bc7ff72` 并成功部署 GitHub Pages（run `49818048407`）。
+- GitHub 初审：`CHANGES_REQUESTED`，review id `6370471459`（<https://github.com/Leejing47/application-tracker-dashboard/pull/7#pullrequestreview-6370471459>，关联提交 `be00e13`）
+- GitHub 复审：`APPROVED`，review id `6372994975`（<https://github.com/Leejing47/application-tracker-dashboard/pull/7#pullrequestreview-6372994975>，关联提交 `8be518f`）
+- 审查方式：成员 B 本地隔离检出 PR #7 head（初审 `be00e13`、复审 `8be518f`，未修改 A 分支），按统一环境执行全套质量命令、分别验证本地与 GitHub Pages 两种构建产物；使用 AI 编程助手（TraeCode）辅助阅读 workflow、`vite.config.ts` 与文档 diff，以下命令结果与文件行号均由本人实际执行核对。第 1–4 节为初审记录，复审结果与合并部署见第 6 节。
 
 ## 1. 复测环境与结果
 
@@ -77,7 +78,36 @@ PR #7（`be00e13`）与 B 的文档 PR #8（`docs/pr-6-review-b`，提交 `546ee
 
 ## 5. 修复跟踪
 
-- [ ] 成员 A 删除 `docs/project-document.md` 重复的第 4 章标题
-- [ ] 约定 PR #8 / PR #7 合并顺序，后合并方 rebase 并解决两处文档冲突（保留 B 的 4.6/5.x 与最终测试数字，不带回重复 U/E 行与矛盾计时）
-- [ ] 成员 B 在 PR #7 修复后复审并在 GitHub 更新评审结论
-- [ ] 合并后由 A 在仓库 Settings → Pages 启用 GitHub Actions 并触发部署，B 执行线上流程二无痕验收
+- [x] 成员 A 删除 `docs/project-document.md` 重复的第 4 章标题（`8be518f` 中仅保留 1 个 `## 第 4 章 工程协作与代码质量`）
+- [x] 先合并 PR #8（`9376f35`），A 将 PR #7 rebase 到 `9376f35` 并解决文档冲突；4.6 审查记录、4.7 B 内容、U-47~U-49/E-10~E-11 与 B 侧材料均保留，测试计时统一为 B 实测口径
+- [x] 成员 B 在 PR #7 修复后复审并在 GitHub 更新评审结论（`APPROVED`，review id `6372994975`）
+- [x] 合并后由 A 在仓库 Settings → Pages 启用 GitHub Actions 并触发部署（run `49818048407` 成功），B 执行线上流程二无痕验收（9 步全部通过，证据 `docs/evidence/online-flow2/`）
+
+## 6. 复审与最终结论
+
+- 复审提交：`8be518fa2d88754d85b66a3994ed273d6bae3a46`（rebase 到 `9376f35` 后的 PR #7 head，共 2 个提交）
+- 复审环境：Windows / **Node v22.22.2**（`.nvmrc`）/ npm 10.9.7 / Vitest 5.1.2 / Playwright 1.66.0 + Chromium 160.0.8195.19
+
+| 检查项 | 命令 | 结果 |
+| --- | --- | --- |
+| 格式 | `npm run format:check` | 通过 |
+| Lint | `npm run lint` | 通过 |
+| 类型 | `npm run typecheck` | 通过 |
+| 单测 | `npm test` | 通过：10 个测试文件、49 条用例（58.55s） |
+| E2E | `npm run test:e2e` | **11 passed**（14.7s，0 failed / 0 flaky） |
+| 本地构建 | `npm run build` | 通过（`dist` css 16.50 kB / js 258.19 kB，gzip js 80.72 kB） |
+| Pages 构建 | `GITHUB_PAGES=true npm run build` | 通过；`dist/index.html` 资源前缀 `/application-tracker-dashboard/assets/` |
+
+初审阻断项逐条核对：
+
+1. 第 4 章标题：`8be518f` 的 `docs/project-document.md` 仅 1 个 `## 第 4 章 工程协作与代码质量`，重复已消除。
+2. 文档冲突与保留项：`docs/evidence/phase4-test-matrix.md` 保留 U-47~U-49、E-10/E-11 并更新末句说明；`docs/project-document.md` 4.6 保留 PR #1/#6 两次 AI 审查记录与 review id，4.7 保留 B 内容并更新状态；`docs/individual/B-phase4-materials.md`、`docs/reports/personal-report-b.md`、`docs/reviews/pr-7-review-b.md` 等 B 材料保留。
+3. 测试计时：第 5.2、5.5 节统一为 B 实测口径（`ef54413` 基线 49.93s / 15.0s，PR #7 复审 58.55s / 14.7s），不再出现 `4.76s/7.8s`。
+4. 部署配置：`vite.config.ts` 仅在 `GITHUB_PAGES=true` 时切换 `/application-tracker-dashboard/`；`.github/workflows/deploy-pages.yml` 权限与步骤符合 Pages 要求。
+
+非阻断提醒（合并后收尾，不阻挡合并，均已在最终统合文档中处理）：
+
+- 第 6/7 章当时以引用 `docs/individual/B-phase4-materials.md` 占位，已由 B 在最终统合文档把两条 ACU 与个人反思正式并入正文并定稿。
+- 封面线上地址、README 在线演示、工作稿/待补/提交版前清理标记，已在 Pages 部署并完成线上无痕验收后回填、清理。
+
+最终结论：复审通过并 `Approve`（review `6372994975`）。PR #7 已合并 `bc7ff72`；A 启用 Pages 后首次部署 Actions run `49818048407`（build 与 deploy 均 `success`）发布到 <https://leejing47.github.io/application-tracker-dashboard/>；B 在全新浏览器上下文完成线上流程二无痕验收（9 步全部通过、控制台错误 0 条），并补充核验流程一线上路径（8 步全部通过），证据见 `docs/evidence/online-flow2/` 与 `docs/phase4-deployment-and-handoff.md`。
