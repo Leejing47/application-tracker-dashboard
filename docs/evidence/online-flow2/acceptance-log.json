@@ -1,0 +1,58 @@
+{
+  "url": "https://leejing47.github.io/application-tracker-dashboard/",
+  "finishedAt": "2026-12-16T14:22:37.958Z",
+  "steps": [
+    {
+      "step": "1 打开线上 URL",
+      "detail": "HTTP 200; 记录数=7; 统计=待投递 1 已投递 1 笔试 1 面试 1 Offer 1 已拒绝 1 已撤回 1"
+    },
+    {
+      "step": "2 开启模拟接口失败",
+      "detail": "提示=模拟接口失败已开启"
+    },
+    {
+      "step": "3 编辑提交失败",
+      "detail": "错误=保存失败 模拟接口失败，请检查网络后重试 已保留你填写的内容。 重试保存; 备注保留=true; 重试保存按钮=true"
+    },
+    {
+      "step": "4 关闭模拟接口失败",
+      "detail": "提示=模拟接口失败已关闭"
+    },
+    {
+      "step": "5 返回恢复并重试",
+      "detail": "草稿恢复=true; 提示=投递记录已更新; 备注已展示"
+    },
+    {
+      "step": "6 更新状态为面试",
+      "detail": "徽章=面试; 提示=状态已更新为 面试"
+    },
+    {
+      "step": "7 看板与统计同步",
+      "detail": "列表显示面试; 面试统计=2"
+    },
+    {
+      "step": "8 刷新持久化",
+      "detail": "面试统计=2; 备注在详情页仍可见"
+    },
+    {
+      "step": "9 恢复演示数据",
+      "detail": "记录数=7; 远山网络恢复已投递=true; 失败开关关闭=true"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "01-board-loaded.png",
+    "02-settings-failure-on.png",
+    "03-edit-failed-keeps-input.png",
+    "04-settings-failure-off.png",
+    "05-form-restored.png",
+    "06-retry-success.png",
+    "07-status-updated.png",
+    "08-board-synced.png",
+    "09-reload-board-persisted.png",
+    "10-reload-detail-persisted.png",
+    "11-restored-demo-board.png",
+    "acceptance-log.json"
+  ]
+}

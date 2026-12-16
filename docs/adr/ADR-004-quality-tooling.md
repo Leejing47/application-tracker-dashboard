@@ -41,7 +41,7 @@
 
 ## 影响与限制
 
-- 尚未接入 CI（GitHub Actions），检查依赖本地执行 `npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:e2e`。
+- 阶段三时尚未接入 CI（GitHub Actions），检查依赖本地执行 `npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:e2e`；阶段四 PR #7 已引入 Pages 部署工作流（发布前执行格式、Lint、类型、单测、Chromium E2E 与构建，见 `docs/adr/ADR-005-github-pages-deployment.md`）。
 - Playwright 浏览器需本机执行一次 `npx playwright install chromium`。
 - 端到端测试只覆盖现有页面基线，模块二相关选择器和流程待阶段三补充；若 A 调整控件可访问名称需同步更新脚本。
 - 全仓库格式化提交可能与其他并行改动在 `src/App.tsx`、`src/api/mockApi.ts` 产生冲突，合并前需与 A 约定合入顺序。

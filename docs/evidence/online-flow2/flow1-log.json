@@ -1,0 +1,40 @@
+{
+  "url": "https://leejing47.github.io/application-tracker-dashboard/",
+  "finishedAt": "2026-12-16T14:33:55.834Z",
+  "steps": [
+    {
+      "step": "1 打开线上 URL",
+      "detail": "HTTP 200; 记录数=7"
+    },
+    {
+      "step": "2 校验失败保留输入",
+      "detail": "错误=请填写岗位名称; 公司名称保留=true"
+    },
+    {
+      "step": "3 新增记录成功",
+      "detail": "提示=投递记录已创建; 详情与备注展示"
+    },
+    {
+      "step": "4 看板列表与统计同步",
+      "detail": "新增记录显示待投递; 待投递统计=2"
+    },
+    {
+      "step": "5 更新状态为已投递",
+      "detail": "状态徽章更新"
+    },
+    {
+      "step": "6 返回看板同步",
+      "detail": "列表显示已投递; 已投递统计=2"
+    },
+    {
+      "step": "7 刷新持久化",
+      "detail": "刷新后列表状态与详情备注保留"
+    },
+    {
+      "step": "8 恢复演示数据",
+      "detail": "记录数=7; 新增测试记录已清除=true"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

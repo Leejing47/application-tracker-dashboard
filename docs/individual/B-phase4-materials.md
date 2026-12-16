@@ -1,17 +1,17 @@
-# 成员 B 阶段四交付材料（待统合进项目文档第 6、7 章）
+# 成员 B 阶段四交付材料（已统合入项目文档第 6、7 章）
 
 - 交付人：成员 B（`cyk666666-source`）
 - 日期：2026-12-16
 - 个人项目报告（完整版，30 分 5 节）：`docs/reports/personal-report-b.md`
-- 说明：本文件是供统合进 `docs/project-document.md` 第 6、7 章的第 4/5 章核对记录、AI 协作与 ADR 材料、个人反思、答辩要点与线上验收占位；文中标注“待本人核对”的内容需由 B 本人确认后再从工作稿转定稿。
+- 说明：本文件记录 B 侧第 4/5 章核对、AI 协作与 ADR 材料、个人反思、答辩要点与线上验收结果；相关内容已由 B 本人核对定稿，并统合进 `docs/project-document.md` 第 6、7 章。
 
 ## 1. 对项目文档第 4 章（B 主笔）的核对
 
 - 4.1 分工与文件所有权：与两人实际提交一致（A：`src/App.tsx`、`src/api/`、`src/domain/`；B：`src/components/ui/`、`src/features/applications/`、`src/styles/tokens.css`、测试与质量配置）。
-- 4.2 PR 演进：PR #1 合并 `4ed1d07`（修复 `e122e81`）、#2 合并 `6d140d4`（`f4c922c`）、#3 合并 `a546391`（`a48d90b`）、#4 合并 `84619f7`（`f99f903`）、#5 合并 `21802ad`（`d9e8285`）、#6 合并 `ef54413`（`fe0514a`、`ba862e0b`、`ea77f0c`）；PR #7 的合并哈希待合并后补。
+- 4.2 PR 演进：PR #1 合并 `4ed1d07`（修复 `e122e81`）、#2 合并 `6d140d4`（`f4c922c`）、#3 合并 `a546391`（`a48d90b`）、#4 合并 `84619f7`（`f99f903`）、#5 合并 `21802ad`（`d9e8285`）、#6 合并 `ef54413`（`fe0514a`、`ba862e0b`、`ea77f0c`）、#7 合并 `bc7ff72`（`60c541f`、`8be518f`）、#8 合并 `9376f35`（`a0327d9`、`546ee45`、`6c13c78`、`f6f72f2`）。
 - 4.5 交叉审查与缺陷闭环：PR #1 的 4 条意见（错误态设置页无法关闭失败开关、待投递 `appliedAt` 未清理、`DUPLICATE` 靠文案判断、排序下拉缺可访问名称）均由 A 在 `e122e81` 修复并经 B 复查；PR #6 的竞态 flaky 由 B 在 `ea77f0c` 后复测通过并 Approve，详见 `docs/reviews/pr-1-review-b.md`、`docs/reviews/pr-6-review-b.md`、`docs/reviews/pr-7-review-b.md`。
-- 4.6 AI 辅助代码审查：两次记录（PR #1、PR #6）已写入 B 的 PR #8；PR #7 文档合并时需保留，不要被只含占位的旧版本覆盖。PR #7 审查记录见 `docs/reviews/pr-7-review-b.md`。
-- 4.7 协同待办：截至 2026-12-16，PR #6 已合并；PR #7（部署配置与第 2/3/6/7/8 章）与 PR #8（B 证据与个人报告）均待审/待合并，二者修改了同一批文档文件（`docs/project-document.md`、`docs/evidence/phase4-test-matrix.md`），合并顺序需先约定，后合并方 rebase 解决冲突。
+- 4.6 AI 辅助代码审查：PR #1、PR #6 两次记录已合入 `main`（PR #8 合并 `9376f35`）并在 PR #7 的 `docs/project-document.md` 4.6 中保留；本文件补记 PR #7 文档审查：初审 `Request changes`（review `6370471459`，标题重复/文档冲突/计时不一致）→ A 在 rebase 后的 `8be518f` 修复 → B 复审 `Approve`（review `6372994975`）。详见 `docs/reviews/pr-7-review-b.md`。
+- 4.7 协同收尾：截至 2026-12-16，PR #6（`ef54413`）、PR #8（`9376f35`）、PR #7（`bc7ff72`）均已合并；PR #7 合并后 A 启用 Pages 并首次部署成功（run `49818048407`），B 已完成线上流程二无痕验收并补充流程一线上核验，最终统合文档随阶段四文档 PR 提交。
 
 ## 2. 对项目文档第 5 章（测试证据）的核对
 
@@ -24,10 +24,11 @@
 | 同上 | `npm run test:e2e` | 11 passed，0 failed / 0 flaky（15.0s） |
 | 同上 | `npx playwright test e2e/board-preferences.spec.ts --repeat-each=8 --reporter=line` | 16 passed（20.0s） |
 | 同上 | `npm run build` | 通过；css 16.50 kB / js 258.19 kB（gzip 80.72 kB） |
-| PR #7 head `be00e13`（隔离检出复测） | 六项检查 | format/lint/typecheck 通过；`npm test` 10 文件 49 条通过（48.90s）；`npm run test:e2e` 11 passed（14.3s，0 flaky）；`npm run build` 与 `GITHUB_PAGES=true npm run build` 均通过，后者资源前缀为 `/application-tracker-dashboard/assets/...` |
+| PR #7 head `be00e13`（初审隔离检出复测） | 六项检查 | format/lint/typecheck 通过；`npm test` 10 文件 49 条通过（48.90s）；`npm run test:e2e` 11 passed（14.3s，0 flaky）；`npm run build` 与 `GITHUB_PAGES=true npm run build` 均通过，后者资源前缀为 `/application-tracker-dashboard/assets/...` |
+| PR #7 head `8be518f`（rebase 后复审复测，已合并为 `bc7ff72`） | 六项检查 | format/lint/typecheck 通过；`npm test` 10 文件 49 条通过（58.55s）；`npm run test:e2e` 11 passed（14.7s，0 flaky）；`npm run build`（css 16.50 kB / js 258.19 kB，gzip 80.72 kB）与 `GITHUB_PAGES=true npm run build` 均通过，后者资源前缀为 `/application-tracker-dashboard/assets/` |
 
 - 测试矩阵明细见 `docs/evidence/phase4-test-matrix.md`（U-01~U-49、E-01~E-11，含对应提交），阶段三证据见 `docs/evidence/phase3-b.md`。
-- 需要修正的文档问题：PR #7 的 `docs/project-document.md` 中“Vitest 49 个用例耗时 4.76s，Playwright 11 条耗时 7.8s”与 B 在相同环境、相同提交上的实测（约 48.90–49.93s / 14.3–15.0s）不一致；最终统合时以 B 的实际输出为准或删去计时，避免同一文档出现两套数字。
+- 文档问题修正结果：PR #7 初审指出的重复第 4 章标题、与 PR #8 的文档冲突以及“Vitest 4.76s / Playwright 7.8s”与实测不一致，已由 A 在 rebase 后的 `8be518f` 修复；最终文档统一采用 B 在 Node 22.22.2 下的实测口径（49 单测 / 11 E2E 0 flaky；PR #7 复审实测 58.55s / 14.7s，PR #6 合并后基线实测 49.93s / 15.0s）。
 
 ## 3. 第 6 章材料：B 的 ADR 与 AI 协作记录
 
@@ -41,9 +42,9 @@
 | ADR-004 | 质量工具链 | **成员 B** | B 主笔：ESLint/Prettier/Vitest/Playwright、六个统一命令与脚本策略；对应提交 `f4c922c` |
 | ADR-005 | GitHub Pages 部署 | 成员 A | B 在 PR #7 审查中核对 `base` 条件、workflow 权限与产物路径，详见 `docs/reviews/pr-7-review-b.md` |
 
-### 3.2 B 的 AI 协作记录（ACU 2 条，待本人核对定稿）
+### 3.2 B 的 AI 协作记录（ACU 2 条，本人已核对定稿）
 
-> AI 工具：B 在阶段三实现与阶段四审查中使用 AI 编程助手 TraeCode（Trae CN）辅助分析报错、列出方案与阅读 diff；所有命令输出、修改与验证证据由本人实际执行核对。**如本人实际使用的客户端/模型与此不同，请在定稿前据实修改。**
+> AI 工具：B 在阶段三实现与阶段四审查中使用 AI 编程助手 TraeCode（Trae CN）辅助分析报错、列出方案与阅读 diff；所有命令输出、修改与验证证据由本人实际执行核对，表述已经本人确认定稿。
 
 **ACU-B1：Windows 大小写不敏感导致表单模型与组件同名冲突（阶段三）**
 
@@ -62,7 +63,7 @@
 ### 3.3 第 6 章需保留的审查与拒绝记录（详见 4.6 与审查文档）
 
 - PR #6 审查中拒绝“依赖 retry / 调大超时把 flaky 当通过”，以 `Request changes`（review `6365746191`）要求从竞态根因修复；A 在 `ea77f0c` 修复后 B 复测通过并 `Approve`（review `6368703807`），PR 合并 `ef54413`。
-- PR #7 审查中 B 核实部署配置可用，但以 `Request changes`（review `6370471459`）要求修复重复标题并协调两份文档 PR 的冲突与不一致的测试计时，详见 `docs/reviews/pr-7-review-b.md`。
+- PR #7 审查中 B 核实部署配置可用，但以 `Request changes`（review `6370471459`）要求修复重复标题并协调两份文档 PR 的冲突与不一致的测试计时；A 在 rebase 后的 `8be518f` 修复，B 复测通过并复审 `Approve`（review `6372994975`），PR 合并 `bc7ff72`，详见 `docs/reviews/pr-7-review-b.md`。
 
 ## 4. 第 7 章材料：B 的个人反思（可并入 7.2）
 
@@ -71,20 +72,26 @@
 - **可迁移方法**：任何异步交互都要检查“请求返回时用户已经做了什么”，编辑中的本地状态不能被后台刷新无条件覆盖，提交时读当前事件值而不是过期 state；AI 用于发散、清单与可疑点提示，用测试输出和源码证据收敛，并能说清“为什么拒绝另一个方案”。
 - **后续改进**：用 GitHub Actions 在统一 Node LTS 上自动跑规范检查、单测、E2E 与构建（PR #7 已配置）；补 Firefox/WebKit 与 axe 可访问性扫描；把证据链接、测试数字与 PR/commit 校验纳入提交清单。
 
-## 5. 线上流程二无痕验收记录（待部署后由 B 填写）
+## 5. 线上流程二无痕验收记录（已执行并通过）
 
-- 线上 URL：待 A 合并部署配置并启用 Pages 后填写
-- 部署 commit / Actions run 链接 / 触发时间 / 执行时间：待填
-- 浏览器：待填（建议 Chrome 无痕窗口）
-- 步骤与判定（全部通过才合格）：
-  1. 无痕窗口打开线上 URL，看板加载成功、无控制台阻塞错误；
-  2. 设置页开启“模拟接口失败”；
-  3. 打开一条投递记录，修改备注/下一步状态并提交，Mock API 失败，出现明确错误文案，输入/所选状态保留；
-  4. 跳转设置页关闭“模拟接口失败”，返回该记录，未提交输入/状态可恢复；
-  5. 重新提交成功，详情与看板列表、统计同步更新；
-  6. 刷新页面后结果仍持久化；
-  7. 恢复演示数据/清理临时操作，截图或录屏存档。
-- 结论：待验收后填写；验收证据追加到 `docs/evidence/phase4-test-matrix.md` 与项目文档第 8 章。
+- 线上 URL：<https://leejing47.github.io/application-tracker-dashboard/>（HTTP 200）
+- 部署 commit：`bc7ff726a6796743748d04b2d1b794a1bf966b96`（短 SHA `bc7ff72`，PR #7 合并提交，2026-12-16T14:19:21Z）
+- Actions run：<https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407>（2026-12-16T14:19:23Z–14:21:18Z，build 与 deploy 均 `success`；deployment id `8602464694`）
+- 浏览器与环境：Playwright 1.66.0 + Chromium 160.0.8195.19，全新 browser context（无本地存储，等价无痕窗口），1280×900 视口，执行日期 2026-12-16
+- 步骤与判定（全部通过）：
+  1. 无痕打开线上 URL：看板加载 7 条演示记录与 7 种状态统计，页面无阻塞错误；
+  2. 设置页开启“模拟接口失败”，出现开启提示；
+  3. 编辑“远山网络 · Web 开发实习生”备注并保存失败，出现明确错误文案“模拟接口失败，请检查网络后重试 已保留你填写的内容”，备注输入保留且出现“重试保存”按钮；
+  4. 跳转设置页关闭“模拟接口失败”，出现关闭提示；
+  5. 返回该记录，编辑草稿恢复正常；重新提交成功，提示“投递记录已更新”并展示修改后的备注；
+  6. 将状态更新为“面试”，提示“状态已更新为 面试”且徽章更新；
+  7. 返回看板，列表显示“面试”，面试统计同步变为 2；
+  8. 刷新页面后列表、统计与备注全部保留；
+  9. 在设置页恢复演示数据：恢复为 7 条原始记录，远山网络回到“已投递”，模拟失败开关处于关闭状态。
+- 无痕窗口控制台错误 0 条、页面异常 0 条。
+- 补充流程一线上核验（B 在同一线上环境执行，2026-12-16）：打开线上 URL → 新增“晨光科技 · 前端开发实习生”时先触发必填校验且已填公司名保留 → 补全后创建成功进入详情 → 看板显示“待投递”且统计为 2 → 更新状态为“已投递” → 返回看板列表与统计同步为 2 → 刷新后记录与备注保留 → 恢复演示数据清除临时记录；共 8 步全部通过，控制台错误 0 条、页面异常 0 条。
+- 证据归档：`docs/evidence/online-flow2/` 下流程二截图 `01`–`11`、`acceptance-log.json`；补充流程一截图 `12`–`19`、`flow1-log.json`；记录同步写入 `docs/phase4-deployment-and-handoff.md`、`docs/evidence/phase4-test-matrix.md` 与 `docs/project-document.md` 第 5.8 与 8 章。
+- 结论：线上流程二无痕验收通过，流程一线上路径补充核验通过；临时数据已通过恢复演示数据清理。
 
 ## 6. 答辩准备要点（B 侧，供演练）
 
@@ -92,5 +99,5 @@
 - **负责模块**：模块二（表单模型 `applicationFormModel.ts`、`ApplicationForm`、`ApplicationDetail`、状态流转/撤回说明/删除二次确认、`sessionDraft.ts`）与设计系统/测试工具链（tokens、公共 UI、Vitest/Playwright、ADR-003/004）。
 - **两条流程**：流程一（A 牵头）新增→校验→创建→详情更新状态→看板/统计同步→刷新保留；流程二（B 牵头）开启失败→提交失败保留输入→关闭失败→返回草稿恢复→重试成功→看板同步；对应 E2E `e2e/applications.spec.ts` 与基线 `e2e/baseline.spec.ts`、`e2e/board-preferences.spec.ts`。
 - **交互与异常**：错误文案 `role="alert"`、普通反馈 `role="status"`、弹窗 Esc/遮罩/焦点恢复、字段错误关联 `aria-describedby`、移动端 390px 无横向滚动；失败开关在错误态仍可操作。
-- **测试与缺陷**：49 单测 / 11 E2E 的层次划分；PR #1 的 4 条缺陷闭环；PR #6 竞态 flaky 的复现命令（`--repeat-each=8`）、根因（`refresh` 覆盖编辑态 + `onBlur` 读过期 state）与修复后复测；PR #7 部署配置核对。
+- **测试与缺陷**：49 单测 / 11 E2E 的层次划分；PR #1 的 4 条缺陷闭环；PR #6 竞态 flaky 的复现命令（`--repeat-each=8`）、根因（`refresh` 覆盖编辑态 + `onBlur` 读过期 state）与修复后复测；PR #7 部署配置核对、文档审查两轮结论与线上验收证据。
 - **架构与个人提交**：能指认自己提交的 PR #2（`6d140d4`/`f4c922c`）、PR #3（`a546391`/`a48d90b`）、PR #4/#5 文档、PR #8 文档，以及 `docs/reviews/`、`docs/evidence/` 中的证据；能解释为什么选 `sessionStorage` 草稿而不改 `App` 状态或 URL 参数。
