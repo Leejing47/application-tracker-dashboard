@@ -2,6 +2,7 @@
 
 - 日期：2026-12-15
 - 仓库：https://github.com/Leejing47/application-tracker-dashboard
+- 历史快照说明：以下分支/PR 状态和操作步骤记录于 2026-12-15，仅反映阶段二交接当时的状态；PR #1–#10 后续均已合并。当前项目状态以仓库 README 和 `docs/project-document.md` 为准。
 - 当前远程状态：
   - `main`：阶段一初始内容
   - `feat/phase2-foundation`：A 的阶段二代码，已 push，PR #1 打开中（尚未合并）

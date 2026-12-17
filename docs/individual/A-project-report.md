@@ -4,7 +4,7 @@
 
 ## 1. 本人负责的工作
 
-我负责项目需求和数据/API 契约、路由与共享数据刷新、投递看板/列表/统计、搜索筛选、个人偏好和演示数据管理、Node/生产构建与部署配置，并牵头流程一。阶段三看板功能与偏好修复通过 PR #6 合并到 `main`（merge commit `ef54413`，修复提交 `ea77f0c`）。阶段四我补充项目文档第 2、3 章，完成 GitHub Pages 部署流水线、ADR-005、部署交接文档和本报告；PR #7 经成员 B 初审要求修改后，我在统一 Node 22.22.2 环境下复核并修复（`8be518f`），复审通过后合并 `bc7ff72`。随后我在仓库 Settings → Pages 将 Source 设为 GitHub Actions，首次部署 run `49818048407` 的 build 与 deploy 均成功（deployment id `8602464694`），线上地址为 <https://leejing47.github.io/application-tracker-dashboard/>，并交由成员 B 完成线上无痕验收。
+我负责项目需求和数据/API 契约、路由与共享数据刷新、投递看板/列表/统计、搜索筛选、个人偏好和演示数据管理、Node/生产构建与部署配置，并牵头流程一。阶段三看板功能与偏好修复通过 PR #6 合并到 `main`（merge commit `ef54413`，修复提交 `ea77f0c`）。阶段四我补充项目文档第 2、3、8 章，完成 GitHub Pages 部署流水线、ADR-005、部署交接文档和本报告；PR #7 经成员 B 初审要求修改后，我在统一 Node 22.22.2 环境下复核并修复（`8be518f`），复审通过后合并 `bc7ff72`。随后我在仓库 Settings → Pages 将 Source 设为 GitHub Actions，首次部署 run `49818048407` 的 build 与 deploy 均成功（deployment id `8602464694`），线上地址为 <https://leejing47.github.io/application-tracker-dashboard/>，并交由成员 B 完成线上无痕验收。PR #9、#10 随后归档双方线上证据和最终部署记录。
 
 ## 2. 关键实现与协作
 
@@ -54,6 +54,8 @@
 - PR #6：<https://github.com/Leejing47/application-tracker-dashboard/pull/6>（合并基线 `ef54413`，修复提交 `ea77f0c`）
 - PR #7：<https://github.com/Leejing47/application-tracker-dashboard/pull/7>（修复 head `8be518f`，合并提交 `bc7ff72`；B 初审 review `6370471459`、复审 review `6372994975`）
 - PR #8：<https://github.com/Leejing47/application-tracker-dashboard/pull/8>（B 文档补充，合并 `9376f35`）
+- PR #9：<https://github.com/Leejing47/application-tracker-dashboard/pull/9>（线上验收截图/JSON 与文档统合，合并 `233929a`）
+- PR #10：<https://github.com/Leejing47/application-tracker-dashboard/pull/10>（部署/线上验收汇总，合并 `3bb706a`）
 - Actions 部署：<https://github.com/Leejing47/application-tracker-dashboard/actions/runs/49818048407>（build 与 deploy 均成功，deployment id `8602464694`）
 - 线上地址：<https://leejing47.github.io/application-tracker-dashboard/>
 - 阶段四交接与复测材料：`docs/phase4-deployment-and-handoff.md`

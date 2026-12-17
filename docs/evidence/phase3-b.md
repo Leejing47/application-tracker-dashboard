@@ -1,5 +1,7 @@
 # 阶段三 B 侧实现与验证证据（模块二）
 
+> 本文件保留阶段三提交时的历史执行记录。原“待补证据清单”现已按阶段四最终交付情况勾销；当前最终验收状态以 `docs/project-document.md` 和 `docs/evidence/phase4-online-acceptance.md` 为准。
+
 - 日期：2026-12-15
 - 分支：`feat/application-detail-flow`（PR #3）
 - 功能提交：`a48d90b` `feat: add application create/edit form, detail flow and state transitions`
@@ -113,7 +115,9 @@ dist/assets/index-Cza2Hptr.js 256.34 kB │ gzip: 80.09 kB
 ✓ built in 1.41s
 ```
 
-## 2. ACU 初稿（待成员 B 本人确认表述后定稿）
+## 2. ACU 初稿（已由成员 B 在阶段四核对定稿）
+
+本节保留阶段三归档时的初稿。B 已核对并定稿的个人 ACU 见 `docs/individual/B-phase4-materials.md` 和 `docs/reports/personal-report-b.md`；课程提交以这两份阶段四材料为准。
 
 > 以下两条来自阶段三真实开发过程，按“任务与情境 / AI 的参与 / 我的判断 / 结果与验证”整理为初稿；定稿前请本人核对技术细节与表述，必要时补充自己的判断依据。
 
@@ -131,16 +135,16 @@ dist/assets/index-Cza2Hptr.js 256.34 kB │ gzip: 80.09 kB
 - 我的判断：接受 `sessionStorage` 草稿方案。理由：只改 B 负责的表单/详情组件，不动 A 的 App 状态与接口；草稿属于会话级临时数据，不写入业务 `localStorage` 契约键；恢复时仍校验类型和合法状态，避免脏数据绕过校验。URL 参数会暴露长文本且不必要。
 - 结果与验证：新增 `sessionDraft.ts` 及表单/详情草稿恢复逻辑；单测覆盖草稿恢复与取消清除、失败后重试成功；E2E 流程二验证“开启失败保存失败 → 关闭失败返回 → 恢复输入保存成功 → 看板同步”，9 条 E2E 全部通过。对应提交 `a48d90b`。
 
-## 3. 待补证据清单
+## 3. 证据清单（阶段三快照，阶段四收尾状态已更新）
 
 以下内容 GitHub 上看不到或需要额外整理，按优先级保留：
 
-- [ ] 本项目检查的终端原始截图或日志（若课程要求图片证据）：`format:check`、`lint`、`typecheck`、`test`、`build`、`test:e2e`
-- [ ] Playwright 运行报告/截图（`test-results/` 等默认不入库，需要时截图或导出）
+- [x] 检查日志与测试结果：`docs/evidence/phase4-test-matrix.md`、`docs/reviews/pr-6-review-b.md`、`docs/reviews/pr-7-review-b.md`（若老师另行要求终端原始截图，再按要求补交）
+- [x] 浏览器流程证据：`docs/evidence/online-flow2/` 保存线上验收 19 张步骤截图及两个 JSON 日志；本地 E2E 汇总见测试矩阵与 PR review 记录
 - [x] AI 辅助代码审查记录至少 2 次：PR #1 见 `docs/reviews/pr-1-review-b.md`（A 在 `e122e81` 修复）；PR #6 见 `docs/reviews/pr-6-review-b.md`（A 在 `ea77f0c` 修复，B 按 Node 22.22.2 复测通过并重新 Approve，review `6368703807`）；摘要见 `docs/project-document.md` 4.6
 - [x] 审查成员 A 的 PR #6：因竞态导致 E2E flaky 提交 1 条可复现实质意见并要求修改；A 修复提交 `ea77f0c` 已通过 B 复测（49 单测、11 E2E 0 flaky、重复压测 16 passed），PR #6 已合并 `ef54413`
-- [ ] ACU 记录本人核对并定稿（`docs/evidence/phase3-b.md` 第 2 节与 `docs/reports/personal-report-b.md` 2.2 节表述一致），全组精选 3—5 条时优先纳入
-- [ ] 阶段四：线上 URL 无痕验证截图、项目文档、个人报告与答辩材料
+- [x] ACU 记录由 B 本人核对定稿，见 `docs/individual/B-phase4-materials.md` 与 `docs/reports/personal-report-b.md`
+- [x] 阶段四线上 URL 无痕验证、项目文档、个人报告与答辩材料归档，见 `docs/evidence/phase4-online-acceptance.md` 与 `docs/project-document.md`
 
 ## 4. 关联链接
 

@@ -168,6 +168,8 @@
 | #6 | 成员 A | `feat/board-search-preferences` | 看板搜索与状态筛选、列表密度/待办高亮偏好、待投递日期归一化回归（原 `feat/application-date-regression` 的 `88b132f` 内容已包含在 `ba862e0b` 中） | 成员 B 审查发现待办高亮阈值竞态导致 E2E flaky，初次结论 Request changes；A 在 `ea77f0c` 修复并统一 Node 22.22.2 后，B 按 Node 22.22.2 复测通过并重新 Approve（review `6368703807`）；见 `docs/reviews/pr-6-review-b.md` | 合并 `ef54413`（功能提交 `fe0514a`、日期归一化测试 `ba862e0b`、修复 `ea77f0c`） |
 | #7 | 成员 A | `feat/phase4-deployment-docs` | GitHub Pages 部署工作流、`vite.config.ts` 子路径配置、ADR-005、部署交接文档、项目文档第 2/3/6/7/8 章、A 个人报告 | 成员 B 初审 Request changes（review `6370471459`，指出第 4 章标题重复、与 PR #8 同文件冲突、测试计时与实测不一致）；A rebase 到 `9376f35` 并在 `8be518f` 修复；B 按 Node 22.22.2 复测通过并复审 Approve（review `6372994975`）；见 `docs/reviews/pr-7-review-b.md` | 合并 `bc7ff72`（首次 Pages 部署 run `49818048407` 成功） |
 | #8 | 成员 B | `docs/pr-6-review-b` | PR #6 审查记录、B 个人报告、PR #1/#6 AI 审查记录整理、阶段四测试矩阵与 B 侧材料 | 成员 A 审查后 Approve（review `6372368101`） | 合并 `9376f35` |
+| #9 | 成员 B | `docs/phase4-final-integration` | B 线上验收截图/JSON、最终统合第 6/7 章与个人材料 | 成员 A 审查后合并 | 合并 `233929a` |
+| #10 | 成员 A | `codex/post-deployment-evidence` | 部署元数据、A/B 线上验收结果和交接记录 | 成员 B 复核后合并 | 合并 `3bb706a` |
 
 ### 4.3 规范与质量工具链
 
@@ -236,7 +238,7 @@ npm run build
 - 文件所有权：共享文件不同时编辑；B 的模块不修改 A 维护的路由/API/Store 文件，A 的页面复用 B 的公共组件和 tokens。
 - 测试入口冻结：看板摘要文本、设置页控件角色、弹窗与提示文案保持稳定，阶段二基线脚本在阶段三零改动回归通过。
 - 交付节奏：阶段三通过 PR 推进；合并后同步 `main` 再进行下一项，避免长期分支漂移。
-- 阶段四收尾记录（截至 2026-12-16）：PR #4、#5、#6、#8、#7 均已合并；PR #6 的修复提交 `ea77f0c` 按 Node 22.22.2 复测通过并合入 `ef54413`；PR #8 补充了 B 对 PR #1/#6 的 AI 审查记录、统一环境测试证据和 B 侧材料，合并 `9376f35`；PR #7 经 B 复审 Approve（review `6372994975`）后合并 `bc7ff72`，A 启用 Pages 并完成首次部署（run `49818048407` 成功）。B 已在线上完成流程二无痕验收并补充核验流程一（证据见 `docs/evidence/online-flow2/`），并把 B 的 ACU、ADR 核对与个人反思统合进第 6、7 章；冻结后任何脚本或共享类型改动需通知双方复测。
+- 阶段四收尾记录（截至 2026-12-16）：PR #1–#10 均已合并；PR #8 补充 B 对 PR #1/#6 的 AI 审查记录、统一环境测试证据与 B 侧材料；PR #9 归档 B 的线上截图/JSON 并统合第 6/7 章；PR #10 完成部署和双方线上验收信息归档。PR #7 合并 `bc7ff72` 后，Pages 部署 run `49818048407` 成功；A/B 线上流程均通过，证据见 `docs/evidence/online-flow2/` 与 `docs/evidence/phase4-online-acceptance.md`。当前没有未合并 PR。
 
 ## 第 5 章 测试与质量保障
 
