@@ -138,6 +138,22 @@ function App() {
   const statusCount = (status: ApplicationStatus) =>
     applications.filter((item) => item.status === status).length;
 
+  const selectStatusAndShowApplications = (status: ApplicationStatus) => {
+    setStatusFilter((current) => (current === status ? '全部' : status));
+    document.getElementById('applications-section')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const returnToBoardOverview = () => {
+    setStatusFilter('全部');
+    document.getElementById('board-overview')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
   const activeCount = applications.filter((item) => !isTerminalStatus(item.status)).length;
 
   const visibleApplications = applications.filter((item) => {
@@ -201,7 +217,7 @@ function App() {
         </nav>
       </div>
 
-      <header className="hero">
+      <header id="board-overview" className="hero">
         <div className="hero__text">
           <p className="hero-chip">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -324,19 +340,30 @@ function App() {
             {APPLICATION_STATUSES.map((status) => (
               <article
                 key={status}
-                className={`setup-card status-card ${STATUS_CARD_CLASS[status]}`}
+                className={`setup-card status-card ${STATUS_CARD_CLASS[status]}${statusFilter === status ? ' status-card--selected' : ''}`}
               >
-                <div>
-                  <p>
+                <button
+                  type="button"
+                  className="status-card__button"
+                  aria-pressed={statusFilter === status}
+                  aria-label={`${status}，${statusCount(status)} 条投递记录。点击筛选对应记录；再次点击显示全部。`}
+                  onClick={() => selectStatusAndShowApplications(status)}
+                >
+                  <span className="status-card__label">
                     <i className="status-card__dot" aria-hidden="true" />
                     {status}
-                  </p>
+                  </span>
                   <strong>{statusCount(status)}</strong>
-                </div>
+                </button>
               </article>
             ))}
           </section>
-          <section className="setup-card" aria-labelledby="board-title">
+          <section
+            id="applications-section"
+            className="setup-card applications-section"
+            aria-labelledby="board-title"
+            tabIndex={-1}
+          >
             <div className="application-panel">
               <div className="board-toolbar">
                 <div>
@@ -382,6 +409,20 @@ function App() {
                   ]}
                 />
               </div>
+              {statusFilter !== '全部' && (
+                <div className="board-filter-summary" role="status">
+                  <span>
+                    正在查看“{statusFilter}” · {visibleApplications.length} 条记录
+                  </span>
+                  <button
+                    type="button"
+                    className="board-filter-summary__clear"
+                    onClick={returnToBoardOverview}
+                  >
+                    返回看板顶部
+                  </button>
+                </div>
+              )}
               {applications.length === 0 ? (
                 <EmptyState
                   title="还没有投递记录"

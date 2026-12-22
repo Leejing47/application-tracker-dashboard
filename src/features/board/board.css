@@ -9,18 +9,39 @@
   position: relative;
   overflow: hidden;
   display: block;
+  width: 100%;
   padding: 16px 14px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     transform var(--transition-base),
-    box-shadow var(--transition-base);
+    box-shadow var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
 }
-.status-card:hover {
+.status-card:hover,
+.status-card:has(.status-card__button:focus-visible) {
   transform: translateY(-3px);
   box-shadow: 0 16px 32px rgba(56, 66, 140, 0.16);
+}
+.status-card:has(.status-card__button:focus-visible) {
+  outline: 3px solid var(--card-accent);
+  outline-offset: 3px;
+}
+.status-card--selected {
+  border-color: var(--card-accent);
+  box-shadow:
+    0 0 0 2px var(--card-accent),
+    0 12px 26px rgba(56, 66, 140, 0.14);
+}
+.status-card--selected::after {
+  opacity: 0.95;
 }
 .status-card::before {
   content: '';
@@ -40,15 +61,26 @@
   background: var(--card-soft);
   opacity: 0.7;
 }
-.status-card > div {
+.status-card__button {
   position: relative;
   z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.status-card p {
+.status-card__button:focus-visible {
+  outline: none;
+}
+.status-card__label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0;
   font-size: 12px;
   font-weight: 700;
   color: var(--color-text-secondary);
@@ -108,6 +140,47 @@
   margin: 6px 0 0;
   color: var(--color-text-muted);
   font-size: 13px;
+}
+
+.applications-section {
+  scroll-margin-top: 24px;
+}
+
+.applications-section:focus {
+  outline: none;
+}
+
+.board-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: calc(var(--space-3) * -1);
+  padding: 10px 14px;
+  border: 1px solid var(--color-primary-border, #c7d2fe);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.board-filter-summary__clear {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.board-filter-summary__clear:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /* ---------- 投递列表 ---------- */
@@ -206,7 +279,7 @@
     padding: 12px 10px 10px;
     border-radius: 13px;
   }
-  .status-card p {
+  .status-card__label {
     font-size: 11px;
   }
   .status-card strong {
@@ -225,5 +298,17 @@
     align-items: flex-start;
     gap: 8px;
     padding: 12px 13px;
+  }
+  .board-filter-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-card,
+  .board-list__link {
+    transition: none;
   }
 }
