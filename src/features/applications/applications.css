@@ -28,6 +28,7 @@
   margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+  line-height: 1.65;
 }
 
 .application-detail__status {
@@ -51,8 +52,16 @@
   min-width: 0;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
   background: var(--color-surface-muted);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.application-detail__item:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface);
 }
 
 .application-detail__item--wide {
@@ -85,7 +94,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px dashed var(--color-border);
 }
 
 .application-detail__section h3 {
