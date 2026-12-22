@@ -338,22 +338,24 @@ function App() {
         <>
           <section aria-label="投递状态统计" className="status-summary">
             {APPLICATION_STATUSES.map((status) => (
-              <button
+              <article
                 key={status}
-                type="button"
                 className={`setup-card status-card ${STATUS_CARD_CLASS[status]}${statusFilter === status ? ' status-card--selected' : ''}`}
-                aria-pressed={statusFilter === status}
-                aria-label={`${status}，${statusCount(status)} 条投递记录。点击筛选对应记录；再次点击显示全部。`}
-                onClick={() => selectStatusAndShowApplications(status)}
               >
-                <div>
-                  <p>
+                <button
+                  type="button"
+                  className="status-card__button"
+                  aria-pressed={statusFilter === status}
+                  aria-label={`${status}，${statusCount(status)} 条投递记录。点击筛选对应记录；再次点击显示全部。`}
+                  onClick={() => selectStatusAndShowApplications(status)}
+                >
+                  <span className="status-card__label">
                     <i className="status-card__dot" aria-hidden="true" />
                     {status}
-                  </p>
+                  </span>
                   <strong>{statusCount(status)}</strong>
-                </div>
-              </button>
+                </button>
+              </article>
             ))}
           </section>
           <section
