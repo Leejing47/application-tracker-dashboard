@@ -2,7 +2,7 @@
  * 设计 tokens（成员 B 维护）
  * 所有公共组件和页面样式应引用这里的变量，不要在组件里写死颜色、间距和圆角。
  * 响应式断点约定（媒体查询不能直接使用 CSS 变量）：
- *   移动端 <= 560px；平板 561px–768px；桌面 > 768px；内容最大宽度 1000px。
+ *   移动端 <= 560px；平板 561px–768px；桌面 > 768px；内容最大宽度 1160px。
  */
 :root {
   color-scheme: light;
@@ -26,60 +26,81 @@
   --font-weight-bold: 700;
 
   /* 基础颜色 */
-  --color-bg: #f4f7fb;
+  --color-bg: #f4f6ff;
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f9fd;
-  --color-border: #e1e8f2;
-  --color-border-strong: #c8d4e6;
-  --color-border-hover: #9fb2cf;
-  --color-text: #17243a;
-  --color-text-secondary: #47566f;
-  --color-text-muted: #6b7a91;
+  --color-surface-muted: #f7f8ff;
+  --color-border: #e4e9f7;
+  --color-border-strong: #d5dbf0;
+  --color-border-hover: #a9b2e0;
+  --color-text: #151b34;
+  --color-text-secondary: #4b5675;
+  --color-text-muted: #7a86a3;
 
-  /* 主色与语义色 */
-  --color-primary: #3558a6;
-  --color-primary-hover: #2a4789;
-  --color-primary-active: #223a70;
-  --color-primary-soft: #eaf0ff;
+  /* 主色与语义色（高饱和品牌色） */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-active: #3730a3;
+  --color-primary-soft: #eef0ff;
   --color-primary-contrast: #ffffff;
-  --color-danger: #b42318;
-  --color-danger-hover: #912018;
-  --color-danger-soft: #fef0ef;
-  --color-danger-border: #f7c6c2;
-  --color-success: #0f6b45;
-  --color-success-soft: #e9f7f0;
-  --color-success-border: #b5e3cd;
-  --color-warning: #8a5300;
-  --color-warning-soft: #fff5e5;
-  --color-warning-border: #f3d29c;
-  --color-info: #2b54a3;
-  --color-info-soft: #eaf0ff;
-  --color-info-border: #c4d8f8;
-  --color-overlay: rgba(15, 27, 47, 0.45);
-  --color-focus-ring: #6f8fe0;
+  --color-accent-violet: #7c3aed;
+  --color-accent-fuchsia: #db2777;
+  --color-gradient-brand: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-accent-violet) 55%,
+    var(--color-accent-fuchsia) 100%
+  );
+  --color-gradient-hero: linear-gradient(
+    120deg,
+    #4338ca 0%,
+    #6d28d9 46%,
+    var(--color-accent-fuchsia) 100%
+  );
+  --color-danger: #e11d48;
+  --color-danger-hover: #be123c;
+  --color-danger-soft: #ffe4e6;
+  --color-danger-border: #fecdd3;
+  --color-success: #059669;
+  --color-success-soft: #d1fae5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #b45309;
+  --color-warning-soft: #fff6e3;
+  --color-warning-border: #fde3ae;
+  --color-info: #0369a1;
+  --color-info-soft: #e0f2fe;
+  --color-info-border: #bae6fd;
+  --color-overlay: rgba(21, 27, 52, 0.45);
+  --color-focus-ring: #7c6cf5;
 
   /* 投递状态色（与 APPLICATION_STATUSES 一一对应） */
-  --status-pending-bg: #eef2f7;
-  --status-pending-fg: #47566f;
-  --status-pending-border: #d7e0ec;
-  --status-applied-bg: #e8f1ff;
-  --status-applied-fg: #1f4f9e;
-  --status-applied-border: #c4d8f8;
-  --status-written-bg: #f1ecff;
-  --status-written-fg: #5b3bb5;
-  --status-written-border: #d9ccf7;
-  --status-interview-bg: #fff4e0;
-  --status-interview-fg: #8a5300;
-  --status-interview-border: #f5d7a2;
-  --status-offer-bg: #e7f7ee;
-  --status-offer-fg: #146c43;
-  --status-offer-border: #b3e2c8;
-  --status-rejected-bg: #feeceb;
-  --status-rejected-fg: #a12a20;
-  --status-rejected-border: #f6c5c0;
-  --status-withdrawn-bg: #f0f2f5;
-  --status-withdrawn-fg: #5a6675;
-  --status-withdrawn-border: #d5dbe3;
+  --status-pending-bg: #eef0ff;
+  --status-pending-fg: #4338ca;
+  --status-pending-border: #c7d2fe;
+  --status-pending-accent: #4f46e5;
+  --status-applied-bg: #e0f2fe;
+  --status-applied-fg: #0369a1;
+  --status-applied-border: #bae6fd;
+  --status-applied-accent: #0ea5e9;
+  --status-written-bg: #f3e8ff;
+  --status-written-fg: #7e22ce;
+  --status-written-border: #e9d5ff;
+  --status-written-accent: #9333ea;
+  --status-interview-bg: #fef3c7;
+  --status-interview-fg: #b45309;
+  --status-interview-border: #fde68a;
+  --status-interview-accent: #f59e0b;
+  --status-offer-bg: #d1fae5;
+  --status-offer-fg: #047857;
+  --status-offer-border: #a7f3d0;
+  --status-offer-accent: #10b981;
+  --status-rejected-bg: #ffe4e6;
+  --status-rejected-fg: #be123c;
+  --status-rejected-border: #fecdd3;
+  --status-rejected-accent: #f43f5e;
+  --status-withdrawn-bg: #f1f5f9;
+  --status-withdrawn-fg: #475569;
+  --status-withdrawn-border: #e2e8f0;
+  --status-withdrawn-accent: #94a3b8;
 
   /* 间距（4px 基准） */
   --space-1: 4px;
@@ -94,21 +115,25 @@
   --space-10: 64px;
 
   /* 圆角 */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   /* 阴影 */
-  --shadow-card: 0 12px 36px rgba(36, 59, 100, 0.06);
+  --shadow-card: 0 10px 26px rgba(56, 66, 140, 0.08);
+  --shadow-panel: 0 22px 54px rgba(56, 66, 140, 0.14);
+  --shadow-hero: 0 26px 60px rgba(79, 54, 190, 0.38);
+  --shadow-primary: 0 12px 24px rgba(109, 63, 229, 0.38);
   --shadow-popover: 0 18px 48px rgba(23, 36, 58, 0.18);
-  --shadow-focus: 0 0 0 3px rgba(111, 143, 224, 0.35);
+  --shadow-focus: 0 0 0 4px rgba(109, 99, 245, 0.18);
 
   /* 控件与布局 */
   --control-height-sm: 32px;
-  --control-height-md: 40px;
-  --content-max-width: 1000px;
+  --control-height-md: 46px;
+  --content-max-width: 1160px;
 
   /* 动效与层级 */
   --transition-fast: 120ms ease;
